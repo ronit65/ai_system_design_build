@@ -94,10 +94,6 @@ pre.mermaid{background:var(--bg)!important;text-align:center;font-family:Inter,s
 .pager small{display:block;font:500 13px Inter,sans-serif;color:var(--mute);margin-bottom:4px}
 .pager .next{text-align:right;grid-column:2}
 
-/* footer */
-.foot{border-top:1px solid var(--line);padding:32px max(5vw,16px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(5vw,16px,env(safe-area-inset-left,0px));font-size:14px;color:var(--mute);background:var(--soft)}
-.foot div{max-width:1100px;margin:0 auto}
-.foot a{color:var(--ink)}
 
 /* search */
 .search{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);display:flex;justify-content:center;align-items:flex-start;padding:max(10vh,calc(env(safe-area-inset-top,0px) + 16px)) 16px 16px}
