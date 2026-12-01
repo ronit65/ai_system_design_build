@@ -121,13 +121,14 @@ def nav_html(active):
     return "".join(out)
 
 def page(title, desc, body, active=None, toc=None, extra_class=""):
+    slug = active or ""
     toc_html = ""
     if toc:
         toc_html = '<nav class="otp" aria-label="On this page"><p>On this page</p><ul>' + "".join(
             f'<li><a href="#{i}">{html.escape(n)}</a></li>' for i, n in toc) + "</ul></nav>"
     return (TEMPLATE.replace("{{title}}", html.escape(title)).replace("{{desc}}", html.escape(desc))
             .replace("{{nav}}", nav_html(active)).replace("{{toc}}", toc_html)
-            .replace("{{class}}", extra_class).replace("{{body}}", body)
+            .replace("{{class}}", extra_class).replace("{{slug}}", slug).replace("{{body}}", body)
             .replace("{{mermaid}}", '<script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,theme:document.documentElement.dataset.theme==="dark"?"dark":"neutral"});</script>' if 'class="mermaid"' in body else ""))
 
 if OUT.exists():
@@ -143,8 +144,8 @@ for i, s in enumerate(order):
         f'<a class="prev" href="/{prev_["slug"]}"><small>Previous</small>{html.escape(prev_["title"])}</a>' if prev_ else "<span></span>") + (
         f'<a class="next" href="/{next_["slug"]}"><small>Next</small>{html.escape(next_["title"])}</a>' if next_ else "") + "</nav>"
     src_link = f'<a class="gh" href="https://github.com/ronit65/ai_system_design_build/blob/main/guide/README.md#{s}" target="_blank" rel="noopener">View on GitHub</a>'
-    article = (f'<p class="crumb"><a href="/#parts">{part_of[s]}</a><span>Chapter {i + 1} of {len(order)}</span></p>'
-               f'<h1>{html.escape(c["title"])}</h1>{body}<div class="endrow">{src_link}</div>{pager}')
+    article = (f'<p class="crumb"><a href="/#parts">{part_of[s]}</a><span>Chapter {i + 1} of {len(order)}</span><span class="donechip" hidden>Completed</span></p>'
+               f'<h1>{html.escape(c["title"])}</h1>{body}<div class="endrow"><button class="mark-done" type="button">Mark chapter as complete</button>{src_link}</div>{pager}')
     first = plain("\n".join(c["lines"]))[:155]
     (OUT / f"{s}.html").write_text(page(c["title"] + " · AI System Design", first, article, s, toc), encoding="utf-8")
     search.append({"t": c["title"], "u": f"/{s}", "p": part_of[s], "x": plain("\n".join(c["lines"]))[:600].lower()})
@@ -172,13 +173,19 @@ home = (home.replace("{{route}}", route).replace("{{parts}}", parts).replace("{{
 
 # assets
 (OUT / "assets").mkdir()
-for f in ["style.css", "app.js"]:
+for f in ["style.css", "app.js", "progress.js"]:
     shutil.copy(TPL / f, OUT / "assets" / f)
 from pygments.formatters import HtmlFormatter
 (OUT / "assets" / "hl.css").write_text(
     HtmlFormatter(style="friendly").get_style_defs(".hl") + "\n" + HtmlFormatter(style="github-dark").get_style_defs("[data-theme=dark] .hl"),
     encoding="utf-8")
-(OUT / "assets" / "search.js").write_text("window.SEARCH=" + json.dumps(search, separators=(",", ":")) + ";", encoding="utf-8")
+chapters_js = [{"s": s, "t": by_slug[s]["title"], "p": part_of[s]} for s in order]
+(OUT / "assets" / "search.js").write_text("window.SEARCH=" + json.dumps(search, separators=(",", ":")) + ";\nwindow.CHAPTERS="
+    + json.dumps(chapters_js, separators=(",", ":")) + ";\nwindow.PARTS=" + json.dumps([p for p, _ in PARTS]) + ";", encoding="utf-8")
+cfg_file = TPL / "firebase-config.json"
+cfg = json.loads(cfg_file.read_text()) if cfg_file.exists() else None
+(OUT / "assets" / "firebase-config.js").write_text("window.FIREBASE_CONFIG=" + json.dumps(cfg) + ";\n", encoding="utf-8")
+print("firebase:", "configured" if cfg else "not configured (local-only progress)")
 (OUT / "favicon.svg").write_text((TPL / "favicon.svg").read_text())
 (OUT / "vercel.json").write_text(json.dumps({"cleanUrls": True, "trailingSlash": False}, indent=2))
 urls = ["/"] + [f"/{s}" for s in order]

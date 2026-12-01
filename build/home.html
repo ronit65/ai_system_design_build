@@ -17,6 +17,24 @@
   </div>
 </section>
 
+<section class="band prog" id="progress">
+  <div class="wrap">
+    <div class="prog-head">
+      <div>
+        <h2>Your progress</h2>
+        <p class="sub" id="prog-note">Mark chapters complete as you finish them. Your progress is saved in this browser.</p>
+      </div>
+      <div class="prog-big"><b id="prog-pct">0%</b><span id="prog-count">0 of {{chapters}} chapters</span></div>
+    </div>
+    <div class="bar" role="progressbar" aria-label="Chapters completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="prog-bar"></i></div>
+    <div class="cta">
+      <a class="btn primary" id="prog-continue" href="/{{first}}">Start reading</a>
+      <button class="btn gbtn" id="prog-signin" type="button" hidden>Sign in with Google to sync</button>
+    </div>
+    <ul class="prog-parts" id="prog-parts"></ul>
+  </div>
+</section>
+
 <section class="band route-band" id="path">
   <div class="wrap">
     <h2>The learning path, from GPU to interview</h2>

@@ -12,6 +12,19 @@ by Amit Shekhar ([Outcome School](https://outcomeschool.com)).
 - Works on phones (slide-out chapter menu, scrollable tables and code)
 - Plain static HTML, CSS and JS: no framework, no runtime build
 
+## Progress tracker and Google sign-in
+
+Every chapter has a **Mark chapter as complete** button. The home page shows overall and per-part
+progress and a "Continue" link to where you left off; the sidebar shows checkmarks and counts.
+
+- Without signing in, progress is saved in the browser (localStorage).
+- With Google sign-in (Firebase Authentication), progress is stored in Firestore at `users/{uid}`
+  and syncs across devices. Progress made before signing in is merged into the account.
+
+Sign-in appears only when `build/firebase-config.json` exists (copy
+`build/firebase-config.example.json`). The Firebase web config is public by design; access is
+protected by the rules in `firestore.rules`, which let each user read and write only their own document.
+
 ## Layout
 
 | Path | What it is |
@@ -21,6 +34,8 @@ by Amit Shekhar ([Outcome School](https://outcomeschool.com)).
 | `build/page.html`, `build/home.html` | Page templates |
 | `build/style.css`, `build/app.js` | Site styles and behaviour (theme, search, menu) |
 | `site/` | The generated website (committed, served as-is by Vercel) |
+| `build/progress.js` | Progress tracker, Google sign-in and Firestore sync |
+| `firestore.rules` | Firestore security rules for the progress data |
 | `vercel.json` | Tells Vercel to serve `site/` with clean URLs |
 
 ## Build
