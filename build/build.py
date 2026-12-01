@@ -142,7 +142,7 @@ for i, s in enumerate(order):
     pager = '<nav class="pager">' + (
         f'<a class="prev" href="/{prev_["slug"]}"><small>Previous</small>{html.escape(prev_["title"])}</a>' if prev_ else "<span></span>") + (
         f'<a class="next" href="/{next_["slug"]}"><small>Next</small>{html.escape(next_["title"])}</a>' if next_ else "") + "</nav>"
-    src_link = f'<a class="gh" href="https://github.com/amitshekhariitbhu/ai-system-design#{s}" target="_blank" rel="noopener">View on GitHub</a>'
+    src_link = f'<a class="gh" href="https://github.com/ronit65/ai_system_design_build/blob/main/guide/README.md#{s}" target="_blank" rel="noopener">View on GitHub</a>'
     article = (f'<p class="crumb"><a href="/#parts">{part_of[s]}</a><span>Chapter {i + 1} of {len(order)}</span></p>'
                f'<h1>{html.escape(c["title"])}</h1>{body}<div class="endrow">{src_link}</div>{pager}')
     first = plain("\n".join(c["lines"]))[:155]
