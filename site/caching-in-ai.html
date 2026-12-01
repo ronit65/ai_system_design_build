@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caching in AI · AI System Design</title>
+<meta name="description" content="Caching in AI is much richer than caching in regular systems. The basic shape of any cache is the same. On every request, we check the cache first. If the ">
+<meta property="og:title" content="Caching in AI · AI System Design">
+<meta property="og:description" content="Caching in AI is much richer than caching in regular systems. The basic shape of any cache is the same. On every request, we check the cache first. If the ">
+<meta property="og:type" content="article">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/hl.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapters" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>AI System Design</a>
+  <button class="search-btn" aria-label="Search the guide"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search the guide</span><kbd>/</kbd></button>
+  <a class="ghlink" href="https://github.com/amitshekhariitbhu/ai-system-design" target="_blank" rel="noopener" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a>
+  <button class="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36A5.5 5.5 0 0 1 13.36 3.1 9 9 0 0 0 12 3z"/></svg></button>
+</header>
+<div class="shell">
+  <aside id="side" class="side"><nav aria-label="Chapters"><details class="part"><summary>Getting started</summary><ul><li><a href="/about-this-ai-system-design-guide">About This AI System Design Guide</a></li><li><a href="/what-is-ai-system-design">What is AI System Design?</a></li><li><a href="/who-is-this-ai-system-design-guide-for">Who is This AI System Design Guide For?</a></li><li><a href="/what-will-we-learn-in-this-ai-system-design-guide">What Will We Learn in This AI System Design Guide?</a></li><li><a href="/how-to-use-this-ai-system-design-guide">How to Use This AI System Design Guide</a></li><li><a href="/ai-system-design-learning-path">AI System Design Learning Path</a></li><li><a href="/why-study-ai-system-design">Why study AI System Design?</a></li><li><a href="/how-is-ai-system-design-different-from-regular-system-design">How is AI System Design different from regular System Design?</a></li><li><a href="/llm-recap">LLM Recap</a></li><li><a href="/the-big-picture">The Big Picture</a></li></ul></details><details class="part"><summary>Inference foundations</summary><ul><li><a href="/inference-server">Inference Server</a></li><li><a href="/ai-hardware-gpu-tpu-and-lpu">AI Hardware: GPU, TPU, and LPU</a></li><li><a href="/tokens-latency-and-throughput">Tokens, Latency, and Throughput</a></li><li><a href="/prefill-and-decode-the-two-phases-of-llm-inference">Prefill and Decode: The Two Phases of LLM Inference</a></li></ul></details><details class="part"><summary>Scaling</summary><ul><li><a href="/scaling-ai-systems">Scaling AI Systems</a></li><li><a href="/auto-scaling-for-ai">Auto Scaling for AI</a></li><li><a href="/back-of-the-envelope-estimation-for-ai">Back-of-the-envelope Estimation for AI</a></li><li><a href="/load-balancing-for-llm-servers">Load Balancing for LLM Servers</a></li></ul></details><details class="part" open><summary>Caching and routing</summary><ul><li><a href="/caching-in-ai" aria-current=page>Caching in AI</a></li><li><a href="/llm-routing-model-routing">LLM Routing (Model Routing)</a></li></ul></details><details class="part"><summary>Retrieval and RAG</summary><ul><li><a href="/vector-database">Vector Database</a></li><li><a href="/rag-retrieval-augmented-generation">RAG (Retrieval Augmented Generation)</a></li><li><a href="/context-window-management">Context Window Management</a></li><li><a href="/embeddings-pipeline">Embeddings Pipeline</a></li></ul></details><details class="part"><summary>Serving infrastructure</summary><ul><li><a href="/streaming-responses">Streaming Responses</a></li><li><a href="/async-processing-for-long-ai-tasks">Async Processing for Long AI Tasks</a></li><li><a href="/message-queues-in-ai-systems">Message Queues in AI Systems</a></li><li><a href="/rate-limiting-in-ai">Rate Limiting in AI</a></li><li><a href="/ai-gateway">AI Gateway</a></li></ul></details><details class="part"><summary>AI agents</summary><ul><li><a href="/ai-agents-and-agentic-systems">AI Agents and Agentic Systems</a></li><li><a href="/tool-calling">Tool Calling</a></li><li><a href="/model-context-protocol-mcp">Model Context Protocol (MCP)</a></li><li><a href="/agent-skills">Agent Skills</a></li><li><a href="/structured-output">Structured Output</a></li><li><a href="/memory-for-ai-agents">Memory for AI Agents</a></li><li><a href="/multi-agent-systems">Multi-Agent Systems</a></li></ul></details><details class="part"><summary>Multimodal and voice</summary><ul><li><a href="/multimodal-systems">Multimodal Systems</a></li></ul></details><details class="part"><summary>Safety and privacy</summary><ul><li><a href="/guardrails-and-safety">Guardrails and Safety</a></li><li><a href="/data-privacy-and-compliance">Data Privacy and Compliance</a></li></ul></details><details class="part"><summary>Quality</summary><ul><li><a href="/observability-in-ai-systems">Observability in AI Systems</a></li><li><a href="/evaluation-pipeline">Evaluation Pipeline</a></li><li><a href="/prompt-management">Prompt Management</a></li></ul></details><details class="part"><summary>Cost and performance</summary><ul><li><a href="/cost-optimization">Cost Optimization</a></li><li><a href="/multi-tenancy">Multi-Tenancy</a></li><li><a href="/fine-tuning-infrastructure">Fine-Tuning Infrastructure</a></li><li><a href="/inference-optimization">Inference Optimization</a></li><li><a href="/fault-tolerance">Fault Tolerance</a></li></ul></details><details class="part"><summary>Interview playbook</summary><ul><li><a href="/how-to-solve-any-ai-system-design-problem">How to Solve Any AI System Design Problem</a></li><li><a href="/real-world-ai-system-case-studies">Real-World AI System Case Studies</a></li><li><a href="/ai-system-design-interview-questions">AI System Design Interview Questions</a></li><li><a href="/quick-summary">Quick Summary</a></li><li><a href="/ai-system-design-key-concepts-glossary">AI System Design Key Concepts Glossary</a></li><li><a href="/ai-system-design-faqs">AI System Design FAQs</a></li></ul></details></nav></aside>
+  <main id="main" class="main">
+    <article class="doc"><p class="crumb"><a href="/#parts">Caching and routing</a><span>Chapter 19 of 53</span></p><h1>Caching in AI</h1><p>Caching in AI is much richer than caching in regular systems. The basic shape of any cache is the same. On every request, we check the cache first. If the data is there (a <strong>cache hit</strong>), we return it without calling the LLM. If not (a <strong>cache miss</strong>), we call the LLM, store the result in the cache, and return the answer.</p>
+<div class="hl"><pre><span></span><code>Cache Hit (data already cached, skip the LLM)
+
+   Client  ---&gt;  Server  ---&gt;  Cache
+                                  |
+                                  | (found)
+                                  v
+   Client  &lt;---  Server  &lt;-----  Cache
+
+
+Cache Miss (data not in cache, call the LLM and store)
+
+   Client  ---&gt;  Server  ---&gt;  Cache
+                                  |
+                                  | (not found)
+                                  v
+                  Server  ---&gt;  LLM
+                                  |
+                                  v
+                  Server  ---&gt;  Cache (store for next time)
+                                  |
+   Client  &lt;---  Server  &lt;--------+
+</code></pre></div>
+
+<p>The win from caching is the size of the gap between a cache hit and a cache miss. In AI, that gap is huge - a hit costs us a few milliseconds in Redis, a miss costs us a full LLM call (seconds and tokens).</p>
+<p>We have four major types of cache.</p>
+<h3 id="kv-cache">KV Cache</h3>
+<p>This is the most important cache in AI. We have a detailed blog on <a href="https://outcomeschool.com/blog/kv-cache-in-llms" target="_blank" rel="noopener">KV Cache</a> that explains it from the ground up.</p>
+<p>When an LLM generates one token at a time, for each new token, the model has to look at all the previous tokens. If we recompute everything from scratch for every new token, it is extremely slow.</p>
+<p>Inside the attention layer, every token is converted into a <strong>Query (Q)</strong>, a <strong>Key (K)</strong>, and a <strong>Value (V)</strong>. The current token uses its Query to compare against the Keys of all previous tokens, and then collects the Values from the relevant ones. So at every step, the model needs the Keys and Values of all previous tokens.</p>
+<p>Without caching, the model would recompute Key and Value for every previous token at every step. Let's see this with our running example:</p>
+<ul>
+<li><strong>Step 1:</strong> Input is "I love". Model computes K, V, Q for "I" and "love". Predicts "teaching".</li>
+<li><strong>Step 2:</strong> Input is "I love teaching". Model recomputes K and V for "I" and "love" (already computed in Step 1) and computes K, V, Q for the new token "teaching". Predicts "AI".</li>
+<li><strong>Step 3:</strong> Input is "I love teaching AI". Model recomputes K and V for "I", "love", and "teaching" (all already computed) and computes K, V, Q for the new token "AI".</li>
+</ul>
+<p>The model is repeating the same work for tokens it has already seen. This is wasted computation.</p>
+<p>Do you see the problem? We are paying the GPU to redo work it has already done.</p>
+<p>This stored memory is called the <a href="https://outcomeschool.com/blog/kv-cache-in-llms" target="_blank" rel="noopener"><strong>KV Cache</strong></a>. The idea is simple: compute the Key and Value for each token once, store them, and reuse them in every future step.</p>
+<p>Think of it like taking notes in a meeting. Every time someone new speaks, instead of asking all the previous speakers to repeat what they said, we simply read from our notes and only listen to the new speaker. The notes are the cache.</p>
+<p>To put this into perspective with real numbers - if the model is generating 100 tokens, without KV Cache the total Key and Value computations are <code>2 + 3 + 4 + ... + 100 = 5,049</code>. With KV Cache, it is <code>2 + 1 + 1 + ... + 1 = 101</code>. That is roughly <strong>50 times fewer computations</strong>. The longer the sequence, the bigger the savings.</p>
+<p>We cache only the Keys and Values, not the Queries. During autoregressive generation, the Query is only needed for the <strong>current token</strong> being generated. Once the prediction is done, that Query is no longer needed. But the Key and Value of every past token are needed at <strong>every future step</strong>.</p>
+<p>KV Cache makes generation much faster, but it has to sit in memory the entire time the conversation is active. A long conversation can use gigabytes of KV cache. This is why we cannot serve too many long conversations at the same time on the same machine. We have a detailed blog on <a href="https://outcomeschool.com/blog/llm-gpu-memory" target="_blank" rel="noopener">How does an LLM use GPU memory?</a> that explains how the weights, the KV cache, and the overhead add up to the total GPU memory.</p>
+<p>To manage the KV Cache memory more efficiently, modern inference servers use <strong><a href="https://outcomeschool.com/blog/paged-attention-in-llms" target="_blank" rel="noopener">Paged Attention</a></strong> - the same idea operating systems use to manage memory. Instead of reserving one big block of memory upfront for each request (which wastes a lot of memory because we do not know in advance how long the response will be), Paged Attention allocates small fixed-size <strong>pages</strong> of KV cache as the response grows.</p>
+<p>Think of it like a hotel where guests check in but do not know how many nights they will stay. The traditional approach reserves 30 rooms in a row for every guest, even if most stay only 2 nights. Hundreds of rooms sit empty. The paged approach gives guests one room at a time, as needed, wherever a room is available. The hotel keeps a list (the page table) of which rooms belong to which guest. The same idea applies to KV Cache - the system can serve far more users with the same amount of memory.</p>
+<h3 id="kv-cache-compression">KV Cache Compression</h3>
+<p>Paged Attention stops us from wasting memory. But the KV Cache itself is still huge. Let's see how huge with a model close to Llama 2: 32 layers, 32 attention heads, a Key and a Value of 128 numbers each per head, and each number stored in 2 bytes.</p>
+<div class="hl"><pre><span></span><code><span class="n">layers</span> <span class="o">=</span> <span class="mi">32</span>
+<span class="n">heads</span> <span class="o">=</span> <span class="mi">32</span>
+<span class="n">head_dim</span> <span class="o">=</span> <span class="mi">128</span>
+<span class="n">bytes_per_number</span> <span class="o">=</span> <span class="mi">2</span>
+
+<span class="c1"># Key and Value, so multiply by 2</span>
+<span class="n">per_token</span> <span class="o">=</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">layers</span> <span class="o">*</span> <span class="n">heads</span> <span class="o">*</span> <span class="n">head_dim</span> <span class="o">*</span> <span class="n">bytes_per_number</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">per_token</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">))</span>  <span class="c1"># 0.5 MB</span>
+</code></pre></div>
+
+<p>Here, we are multiplying the number of layers, the number of heads, the size of each head, and the bytes per number. We multiply by 2 because we store both the Key and the Value. So, one token needs 0.5 MB.</p>
+<p>A conversation of 4,000 tokens needs 2 GB. A document of 100,000 tokens needs 50 GB - just for the cache of one user. A GPU has 24 GB to 80 GB, and a big part of it is already taken by the model weights. <strong>The KV Cache grows with the length of the text and with the number of users, and it eats the memory of the GPU.</strong></p>
+<p>So, here comes <a href="https://outcomeschool.com/blog/kv-cache-compression" target="_blank" rel="noopener"><strong>KV Cache Compression</strong></a> to the rescue. <strong>KV Cache Compression is the set of techniques that make the KV Cache smaller while keeping the quality of the model output almost the same.</strong></p>
+<p>Let me tabulate the four main approaches for your better understanding.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th></th>
+<th>Quantization</th>
+<th>Token Eviction</th>
+<th>Sharing across Heads</th>
+<th>Low-Rank Compression</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>How it saves memory</td>
+<td>Fewer bits per number</td>
+<td>Fewer tokens stored</td>
+<td>Fewer Keys and Values per layer</td>
+<td>Smaller vector per token</td>
+</tr>
+<tr>
+<td>Needs retraining</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Throws away tokens</td>
+<td>No</td>
+<td>Yes</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Typical saving</td>
+<td>2x to 4x</td>
+<td>Fixed cache size</td>
+<td>4x to 8x</td>
+<td>10x or more</td>
+</tr>
+<tr>
+<td>Quality loss</td>
+<td>Very less</td>
+<td>Depends on the task</td>
+<td>Very less</td>
+<td>Almost none</td>
+</tr>
+<tr>
+<td>Example</td>
+<td>KIVI</td>
+<td>H2O, StreamingLLM</td>
+<td>GQA, MQA</td>
+<td>MLA (DeepSeek)</td>
+</tr>
+</tbody>
+</table></div>
+<p>So, based on our use case:</p>
+<ul>
+<li>If we are running an existing model and want a quick memory saving, use <strong>Quantization</strong> of the cache.</li>
+<li>If we have a very long conversation, or text that keeps coming in without an end, use <strong>Token Eviction</strong> with <a href="https://outcomeschool.com/blog/how-do-attention-sinks-work" target="_blank" rel="noopener">Attention Sinks</a>.</li>
+<li>If we need exact recall of everything in a long document, do not use Token Eviction.</li>
+<li>If we are training a new model, use <strong>GQA</strong> or <strong>MLA</strong> in the design from day one.</li>
+</ul>
+<p><strong>Note:</strong> GQA (<a href="https://outcomeschool.com/blog/grouped-query-attention" target="_blank" rel="noopener">Grouped Query Attention</a>) and MQA (Multi-Query Attention) let many attention heads share the same Keys and Values, and MLA (Multi-head Latent Attention) stores a small compressed vector per token instead of the full Keys and Values. We will see GQA in detail in Inference Optimization.</p>
+<p>These approaches can be combined. A smaller KV Cache means more users per GPU, longer contexts, and faster decode, and that too without buying a bigger GPU.</p>
+<h3 id="prompt-cache">Prompt Cache</h3>
+<p>Many apps send the same long <a href="https://outcomeschool.com/blog/system-prompt" target="_blank" rel="noopener">system prompt</a> with every request.</p>
+<p>Example: A customer support bot has a 3000-token system prompt that explains the rules. Every user message goes with this same system prompt.</p>
+<p>Without prompt cache, the inference server processes those 3000 tokens for every single request.</p>
+<p>With <a href="https://outcomeschool.com/blog/how-does-prompt-caching-work" target="_blank" rel="noopener">prompt cache</a>, the inference server processes the system prompt once and stores the result. For the next request with the same prompt, it reuses the stored result and only processes the new user message.</p>
+<p>What is actually stored is the KV Cache of that shared beginning, which is called the <strong>prefix</strong>. This is why prompt caching is also called <strong>prefix caching</strong>, and why it cuts the prefill work and the TTFT. It is like a teacher who writes the same long instructions on the board at the start of every class. Instead of rewriting them each time, the teacher keeps a photo of the board and reuses it.</p>
+<p><strong>Note:</strong> Prompt caching only helps when requests share the exact same beginning. So, we must put the fixed parts (system prompt, tool definitions, long documents) at the start of the prompt, and the changing parts (the user message) at the end.</p>
+<p>Both OpenAI and Anthropic support prompt caching. It can cut input cost by up to 90% and reduce TTFT massively. It makes our life easy.</p>
+<h3 id="semantic-cache">Semantic Cache</h3>
+<p>This is unique to AI.</p>
+<p>Suppose two users ask:</p>
+<ul>
+<li>"What is the capital of France?"</li>
+<li>"Tell me the capital city of France."</li>
+</ul>
+<p>These are different sentences but mean the same thing. In a regular cache, we would call the LLM twice because the input strings are different.</p>
+<p>In a <a href="https://outcomeschool.com/blog/how-does-semantic-caching-work" target="_blank" rel="noopener">semantic cache</a>, we convert each query into an embedding (a vector). We store the embedding and the response. When a new query comes in, we convert it to an embedding and search for similar embeddings in the cache. If we find a close match, we return the cached response without calling the LLM.</p>
+<p>This saves cost and latency.</p>
+<p>But here is the catch. "Close enough" is not always "the same". We need to set a <strong>similarity threshold</strong> carefully.</p>
+<ul>
+<li>If we set the threshold too high, like <code>0.99</code>, almost nothing matches. Only an exact copy would pass, and we lose most of the benefit.</li>
+<li>If we set the threshold too low, like <code>0.50</code>, very different questions start matching. "Capital of France" could wrongly match "Capital of Germany" and return the wrong city.</li>
+</ul>
+<p>A value around <code>0.85</code> to <code>0.95</code> works well for many apps, but the right value depends on our use case. We must test it with real questions from our users and adjust it.</p>
+<blockquote>
+<p>A high threshold means fewer matches but safer answers. A low threshold means more matches but a higher chance of a wrong answer.</p>
+</blockquote>
+<p><strong>Note:</strong> Never share a semantic cache across tenants or users when the answer depends on private data. "What is my account balance?" must never be served from someone else's cache entry.</p>
+<h3 id="embedding-cache">Embedding Cache</h3>
+<p>When we build a RAG system (we will see this soon), we convert lots of documents into embeddings. Computing embeddings is itself an expensive operation.</p>
+<p>We cache the embeddings of common queries and documents in Redis or any key-value store. The key is the text (or its hash), and the value is the embedding vector. We have a detailed blog on <a href="https://outcomeschool.com/blog/how-does-an-embedding-cache-work" target="_blank" rel="noopener">how an Embedding Cache works</a> that explains how the cache key is built.</p>
+<p><strong>Note:</strong> The cache key must include the name and version of the embedding model too. The same text gives different vectors in different models, so mixing them silently breaks the search.</p>
+<p>Next time we see the same text, we read the embedding from cache instead of recomputing it.</p>
+<p>In short:</p>
+<ul>
+<li><strong>KV Cache</strong> speeds up the next-token generation inside one request.</li>
+<li><strong>Prompt Cache</strong> speeds up repeated long prompts across requests.</li>
+<li><strong>Semantic Cache</strong> skips the LLM call entirely when a similar question was answered before.</li>
+<li><strong>Embedding Cache</strong> skips the embedding model when the same text is seen again.</li>
+</ul><div class="endrow"><a class="gh" href="https://github.com/amitshekhariitbhu/ai-system-design#caching-in-ai" target="_blank" rel="noopener">View on GitHub</a></div><nav class="pager"><a class="prev" href="/load-balancing-for-llm-servers"><small>Previous</small>Load Balancing for LLM Servers</a><a class="next" href="/llm-routing-model-routing"><small>Next</small>LLM Routing (Model Routing)</a></nav></article>
+    <nav class="otp" aria-label="On this page"><p>On this page</p><ul><li><a href="#kv-cache">KV Cache</a></li><li><a href="#kv-cache-compression">KV Cache Compression</a></li><li><a href="#prompt-cache">Prompt Cache</a></li><li><a href="#semantic-cache">Semantic Cache</a></li><li><a href="#embedding-cache">Embedding Cache</a></li></ul></nav>
+  </main>
+</div>
+<footer class="foot">
+  <div>
+    <p><b>AI System Design</b> is written and maintained by Amit Shekhar, founder of <a href="https://outcomeschool.com" target="_blank" rel="noopener">Outcome School</a>. This site is an unofficial web edition of the <a href="https://github.com/amitshekhariitbhu/ai-system-design" target="_blank" rel="noopener">open-source guide on GitHub</a>, published under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a>. Copyright © 2026 Outcome School.</p>
+    <p>More: <a href="https://outcomeschool.com/blog" target="_blank" rel="noopener">Outcome School blog</a> · <a href="https://github.com/amitshekhariitbhu/ai-engineering-interview-questions" target="_blank" rel="noopener">AI Engineering Interview Questions</a> · <a href="https://github.com/amitshekhariitbhu/ai-engineering-course" target="_blank" rel="noopener">AI Engineering Course</a></p>
+  </div>
+</footer>
+<div class="search" hidden role="dialog" aria-modal="true" aria-label="Search">
+  <div class="sbox">
+    <input id="q" type="search" placeholder="Search chapters and topics, e.g. KV cache" autocomplete="off">
+    <ul id="results" role="listbox"></ul>
+    <p class="shint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
+  </div>
+</div>
+<div class="scrim" hidden></div>
+<script src="/assets/search.js" defer></script>
+<script src="/assets/app.js" defer></script>
+
+</body>
+</html>

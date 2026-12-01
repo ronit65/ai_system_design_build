@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RAG (Retrieval Augmented Generation) · AI System Design</title>
+<meta name="description" content="LLMs do not know our company data. They were trained on public data with a cutoff date. If a user asks our chatbot &quot;What is the refund policy of our store?">
+<meta property="og:title" content="RAG (Retrieval Augmented Generation) · AI System Design">
+<meta property="og:description" content="LLMs do not know our company data. They were trained on public data with a cutoff date. If a user asks our chatbot &quot;What is the refund policy of our store?">
+<meta property="og:type" content="article">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/hl.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapters" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>AI System Design</a>
+  <button class="search-btn" aria-label="Search the guide"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search the guide</span><kbd>/</kbd></button>
+  <a class="ghlink" href="https://github.com/amitshekhariitbhu/ai-system-design" target="_blank" rel="noopener" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a>
+  <button class="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36A5.5 5.5 0 0 1 13.36 3.1 9 9 0 0 0 12 3z"/></svg></button>
+</header>
+<div class="shell">
+  <aside id="side" class="side"><nav aria-label="Chapters"><details class="part"><summary>Getting started</summary><ul><li><a href="/about-this-ai-system-design-guide">About This AI System Design Guide</a></li><li><a href="/what-is-ai-system-design">What is AI System Design?</a></li><li><a href="/who-is-this-ai-system-design-guide-for">Who is This AI System Design Guide For?</a></li><li><a href="/what-will-we-learn-in-this-ai-system-design-guide">What Will We Learn in This AI System Design Guide?</a></li><li><a href="/how-to-use-this-ai-system-design-guide">How to Use This AI System Design Guide</a></li><li><a href="/ai-system-design-learning-path">AI System Design Learning Path</a></li><li><a href="/why-study-ai-system-design">Why study AI System Design?</a></li><li><a href="/how-is-ai-system-design-different-from-regular-system-design">How is AI System Design different from regular System Design?</a></li><li><a href="/llm-recap">LLM Recap</a></li><li><a href="/the-big-picture">The Big Picture</a></li></ul></details><details class="part"><summary>Inference foundations</summary><ul><li><a href="/inference-server">Inference Server</a></li><li><a href="/ai-hardware-gpu-tpu-and-lpu">AI Hardware: GPU, TPU, and LPU</a></li><li><a href="/tokens-latency-and-throughput">Tokens, Latency, and Throughput</a></li><li><a href="/prefill-and-decode-the-two-phases-of-llm-inference">Prefill and Decode: The Two Phases of LLM Inference</a></li></ul></details><details class="part"><summary>Scaling</summary><ul><li><a href="/scaling-ai-systems">Scaling AI Systems</a></li><li><a href="/auto-scaling-for-ai">Auto Scaling for AI</a></li><li><a href="/back-of-the-envelope-estimation-for-ai">Back-of-the-envelope Estimation for AI</a></li><li><a href="/load-balancing-for-llm-servers">Load Balancing for LLM Servers</a></li></ul></details><details class="part"><summary>Caching and routing</summary><ul><li><a href="/caching-in-ai">Caching in AI</a></li><li><a href="/llm-routing-model-routing">LLM Routing (Model Routing)</a></li></ul></details><details class="part" open><summary>Retrieval and RAG</summary><ul><li><a href="/vector-database">Vector Database</a></li><li><a href="/rag-retrieval-augmented-generation" aria-current=page>RAG (Retrieval Augmented Generation)</a></li><li><a href="/context-window-management">Context Window Management</a></li><li><a href="/embeddings-pipeline">Embeddings Pipeline</a></li></ul></details><details class="part"><summary>Serving infrastructure</summary><ul><li><a href="/streaming-responses">Streaming Responses</a></li><li><a href="/async-processing-for-long-ai-tasks">Async Processing for Long AI Tasks</a></li><li><a href="/message-queues-in-ai-systems">Message Queues in AI Systems</a></li><li><a href="/rate-limiting-in-ai">Rate Limiting in AI</a></li><li><a href="/ai-gateway">AI Gateway</a></li></ul></details><details class="part"><summary>AI agents</summary><ul><li><a href="/ai-agents-and-agentic-systems">AI Agents and Agentic Systems</a></li><li><a href="/tool-calling">Tool Calling</a></li><li><a href="/model-context-protocol-mcp">Model Context Protocol (MCP)</a></li><li><a href="/agent-skills">Agent Skills</a></li><li><a href="/structured-output">Structured Output</a></li><li><a href="/memory-for-ai-agents">Memory for AI Agents</a></li><li><a href="/multi-agent-systems">Multi-Agent Systems</a></li></ul></details><details class="part"><summary>Multimodal and voice</summary><ul><li><a href="/multimodal-systems">Multimodal Systems</a></li></ul></details><details class="part"><summary>Safety and privacy</summary><ul><li><a href="/guardrails-and-safety">Guardrails and Safety</a></li><li><a href="/data-privacy-and-compliance">Data Privacy and Compliance</a></li></ul></details><details class="part"><summary>Quality</summary><ul><li><a href="/observability-in-ai-systems">Observability in AI Systems</a></li><li><a href="/evaluation-pipeline">Evaluation Pipeline</a></li><li><a href="/prompt-management">Prompt Management</a></li></ul></details><details class="part"><summary>Cost and performance</summary><ul><li><a href="/cost-optimization">Cost Optimization</a></li><li><a href="/multi-tenancy">Multi-Tenancy</a></li><li><a href="/fine-tuning-infrastructure">Fine-Tuning Infrastructure</a></li><li><a href="/inference-optimization">Inference Optimization</a></li><li><a href="/fault-tolerance">Fault Tolerance</a></li></ul></details><details class="part"><summary>Interview playbook</summary><ul><li><a href="/how-to-solve-any-ai-system-design-problem">How to Solve Any AI System Design Problem</a></li><li><a href="/real-world-ai-system-case-studies">Real-World AI System Case Studies</a></li><li><a href="/ai-system-design-interview-questions">AI System Design Interview Questions</a></li><li><a href="/quick-summary">Quick Summary</a></li><li><a href="/ai-system-design-key-concepts-glossary">AI System Design Key Concepts Glossary</a></li><li><a href="/ai-system-design-faqs">AI System Design FAQs</a></li></ul></details></nav></aside>
+  <main id="main" class="main">
+    <article class="doc"><p class="crumb"><a href="/#parts">Retrieval and RAG</a><span>Chapter 22 of 53</span></p><h1>RAG (Retrieval Augmented Generation)</h1><p>LLMs do not know our company data. They were trained on public data with a cutoff date.</p>
+<p>If a user asks our chatbot "What is the refund policy of our store?", the LLM does not know.</p>
+<p>To solve this, we use <strong>RAG (Retrieval Augmented Generation)</strong>.</p>
+<p><strong>RAG = Retrieval + Augmented + Generation.</strong> The idea is simple:</p>
+<ol>
+<li><strong>Retrieval:</strong> Find the relevant pieces of our private data using a vector search.</li>
+<li><strong>Augmented:</strong> Add those pieces into the prompt as context.</li>
+<li><strong>Generation:</strong> Let the LLM generate the answer using that context.</li>
+</ol>
+<p>We have a detailed blog on <a href="https://outcomeschool.com/blog/retrieval-augmented-generation-rag" target="_blank" rel="noopener">How does RAG work?</a> that explains the full flow step by step.</p>
+<p>Let's see the flow.</p>
+<p><strong>Step 1: Indexing (offline, done once)</strong></p>
+<ul>
+<li>We take all our documents (PDFs, web pages, knowledge base).</li>
+<li>We chunk them into smaller pieces (say 500 tokens each).</li>
+<li>We compute the embedding of each chunk using an embedding model.</li>
+<li>We store all these embeddings in a Vector DB along with the original text.</li>
+</ul>
+<p><strong>Step 2: Query time (online, done for every user query)</strong></p>
+<ul>
+<li>User asks "What is the refund policy?"</li>
+<li>We compute the embedding of the question.</li>
+<li>We search the Vector DB for the top 5 most similar chunks.</li>
+<li>We put those chunks into the prompt: "Here is some context. Answer based on this. Context: [chunks]. Question: What is the refund policy?"</li>
+<li>We send this to the LLM.</li>
+<li>The LLM gives the answer based on our private context.</li>
+</ul>
+<p>The architecture looks like below:</p>
+<div class="hl"><pre><span></span><code>Indexing (offline)
+Documents -&gt; Chunker -&gt; Embedding Model -&gt; Vector DB
+
+Query (online)
+User -&gt; Backend -&gt; Embedding Model -&gt; Vector DB (top-k chunks)
+                                              |
+                                              v
+                       LLM &lt;- (Prompt + chunks)
+                        |
+                        v
+                     Response
+</code></pre></div>
+
+<p>The best way to think about RAG is with a real-world analogy. Suppose we want to find an answer in a big library. <strong>Standard RAG is like a librarian who fetches one book.</strong> We hand over the question. The librarian picks the book that matches the words best, gives it to us, and the LLM reads it to write the answer. One shot. Done.</p>
+<p>The librarian flow is fast but cannot adapt to the question. For more complex questions that need many steps, we need a researcher instead of a librarian. That is <strong><a href="https://outcomeschool.com/blog/agentic-rag" target="_blank" rel="noopener">Agentic RAG</a></strong>, where an <a href="https://outcomeschool.com/blog/ai-agent" target="_blank" rel="noopener">AI Agent</a> drives the retrieval process and decides every step. We will see Agentic RAG in detail below.</p>
+<p>RAG is the most popular architecture for AI products today. ChatGPT search, Perplexity, customer support bots, code assistants - all of them use RAG in some form.</p>
+<h3 id="document-parsing-and-ingestion">Document Parsing and Ingestion</h3>
+<p>Now, let's discuss the part that most RAG tutorials skip: getting clean text out of real-world documents. In production, our source data is rarely clean Markdown. It is PDFs, scanned images, slides, web pages, spreadsheets, Word documents, and emails.</p>
+<p>If we feed messy text into the pipeline, no amount of clever retrieval can save us. The model can only answer from what it was given.</p>
+<p>A real document parsing pipeline does the following:</p>
+<ul>
+<li><strong>Format detection:</strong> Figure out what kind of file this is (PDF, image, HTML, DOCX, audio, etc.).</li>
+<li><strong>Layout-aware parsing:</strong> Preserve headings, lists, columns, and reading order. A two-column PDF naively flattened becomes nonsense.</li>
+<li><strong>OCR (Optical Character Recognition):</strong> For scanned PDFs and images, convert pixels to text. Quality depends on image clarity, font, language, and skew, so preprocessing (deskewing, denoising) matters as much as the OCR engine. We have a detailed blog on <a href="https://outcomeschool.com/blog/optical-character-recognition-ocr" target="_blank" rel="noopener">How does OCR with Deep Learning work?</a>.</li>
+<li><strong>Table extraction:</strong> Tables are the single hardest part. We want to keep cell boundaries and headers, often emitting HTML or a row/column model instead of flattening the table into prose. Tables usually carry the most valuable data, so this step is critical.</li>
+<li><strong>Image and figure handling:</strong> Caption images, run a vision model to describe charts, store the image in blob storage, and link it from the chunk.</li>
+<li><strong>Metadata enrichment:</strong> Add document title, author, date, source URL, page number, section heading. This metadata becomes filters for retrieval later.</li>
+</ul>
+<p>A common pattern is <strong>confidence-based routing</strong>: high-confidence parses flow straight through, medium-confidence get flagged for spot-check, low-confidence go to manual review.</p>
+<p>Tools used: Unstructured, LlamaParse, Mistral OCR, Nemotron Doc Pipeline, AWS Textract, Azure Document Intelligence.</p>
+<p>In real RAG projects, 60% to 80% of the engineering effort goes into this step. We must build the document pipeline with the same care we give to the LLM call itself.</p>
+<h3 id="chunking-strategies">Chunking Strategies</h3>
+<p>The way we cut documents into chunks decides the quality of RAG. A <strong>chunk</strong> is a small piece of text that we cut out from a bigger document. We have a detailed blog on <a href="https://outcomeschool.com/blog/chunking-strategies-for-rag" target="_blank" rel="noopener">Chunking Strategies for RAG</a> that explains each strategy with examples.</p>
+<p>If chunks are too big, the LLM gets too much noise. If chunks are too small, we lose context and the chunks do not make sense on their own.</p>
+<p>Common chunking strategies:</p>
+<ul>
+<li><strong>Fixed-size chunking:</strong> Cut every 500 tokens. Simple but breaks sentences in the middle.</li>
+<li><strong>Sentence-based chunking:</strong> Cut at sentence boundaries. Better for natural reading.</li>
+<li><strong>Recursive chunking:</strong> Try to cut on big breaks first (paragraph), then medium (sentence), then small (word).</li>
+<li><strong>Semantic chunking:</strong> Use embeddings to detect topic shifts and cut there. Best quality but slowest.</li>
+<li><strong>Document-structure chunking:</strong> For code, cut at function boundaries. For markdown, cut at headings.</li>
+</ul>
+<p><strong>Chunk overlap</strong> means we repeat the last few lines of one chunk at the start of the next chunk, so that an idea cut at the boundary still appears whole in at least one chunk. A common setting is an overlap of about 10 to 20 percent of the chunk size. So, for a chunk of 500 tokens, an overlap of 50 to 100 tokens works well.</p>
+<p>The right chunk size depends on the kind of answer:</p>
+<ul>
+<li><strong>Short and factual answers</strong> (FAQ pages, product catalogues): small chunks of about 200 to 300 tokens.</li>
+<li><strong>Explanations and procedures</strong> (policy handbooks, technical docs): medium chunks of about 500 to 800 tokens. This is the safe default for most projects.</li>
+<li><strong>Long reasoning and narratives</strong> (research papers, legal contracts, meeting transcripts): larger chunks of about 1000 to 1500 tokens.</li>
+</ul>
+<p>We start with the default and then tune it with evals on our own data.</p>
+<p>Even with good chunking, a chunk can lose its context. A chunk that says "Revenue grew by 3% over the previous quarter" does not tell us which company or which quarter it is about. To fix this, we use <strong>Contextual Retrieval</strong>: before storing each chunk, an LLM writes a short note that explains where the chunk comes from, and we add that note to the chunk before computing its embedding and its BM25 index. We have a detailed blog on <a href="https://outcomeschool.com/blog/how-does-contextual-retrieval-work" target="_blank" rel="noopener">How does Contextual Retrieval work?</a></p>
+<h3 id="hybrid-search">Hybrid Search</h3>
+<p>Vector search is great at finding meaning. But it is bad at exact-match queries like "Order ID 12345" or "Section 4.2.1".</p>
+<p>For exact-match, the old keyword search (<a href="https://outcomeschool.com/blog/bm25" target="_blank" rel="noopener"><strong>BM25</strong></a> - Best Matching 25) is much better. Keyword search finds documents fast using an inverted index, which maps each word to the list of documents that contain it. We have a detailed blog on <a href="https://outcomeschool.com/blog/inverted-index" target="_blank" rel="noopener">How does an Inverted Index work?</a>.</p>
+<p>BM25 is a sparse method: one position per word, almost all zeros. Vector search uses dense embeddings: a fixed number of positions, all non-zero. We have a detailed blog on <a href="https://outcomeschool.com/blog/sparse-vs-dense-embeddings" target="_blank" rel="noopener">How do sparse and dense embeddings differ?</a></p>
+<p>So in production RAG, we use <a href="https://outcomeschool.com/blog/how-does-hybrid-search-work" target="_blank" rel="noopener"><strong>Hybrid Search</strong></a>: run both vector search and BM25, combine the scores, and return the best results from both.</p>
+<p>The two lists have scores on different scales, so we cannot just add them. A popular way to merge them is <strong>Reciprocal Rank Fusion (RRF)</strong>, which ignores the raw scores and only uses the position of each chunk in each list. A chunk that ranks high in both lists ends up at the top.</p>
+<p>Tools like Elasticsearch, OpenSearch, Weaviate, and Qdrant support hybrid search natively.</p>
+<h3 id="query-transformation-with-hyde">Query Transformation with HyDE</h3>
+<p>There is one more problem in retrieval. The user's question and the real answer often look very different. A question is short and question-like. The answer in our documents is long and answer-like. So, their embeddings do not always sit close together.</p>
+<p>So, here comes <a href="https://outcomeschool.com/blog/how-does-hyde-work" target="_blank" rel="noopener"><strong>HyDE</strong></a> into the picture.</p>
+<p><strong>HyDE stands for Hypothetical Document Embeddings. It is a technique where we first ask the AI model to write a fake answer to the question, and then we search using that fake answer instead of the question.</strong></p>
+<p>HyDE = Hypothetical + Document + Embeddings. The core idea is simple: an answer looks like an answer. So, if we want to find a real answer, we must search using something that looks like an answer.</p>
+<p>We do not show this fake answer to the user. We do not even trust that it is correct. We only use it as a better search key. The final answer is still written from the real documents.</p>
+<p>Just for the sake of understanding, let's say closeness is measured from 0 to 1:</p>
+<ul>
+<li>Question embedding compared to the real answer chunk: closeness is 0.55.</li>
+<li>Fake answer embedding compared to the real answer chunk: closeness is 0.88.</li>
+</ul>
+<p>Here, we can notice that the fake answer is much closer to the real answer, so the search picks the correct chunk more easily.</p>
+<p><strong>Advantage:</strong> Better chunks for short, vague, or technical questions, with no extra training.</p>
+<p><strong>Disadvantage:</strong> One extra LLM call, which means more latency and more cost. The fake answer can also drift off topic.</p>
+<p>A good practice is to test both plain search and HyDE on the same set of questions, and keep the one that finds better chunks for our data.</p>
+<p>HyDE is not the only way to transform the query. With <strong>Query Rewriting</strong>, an LLM rewrites the user's question into a clear, standalone search query before retrieval, which helps a lot with follow-up and vague questions. With <strong>Multi-Query Retrieval</strong>, an LLM generates several versions of the question from different angles, we search with each of them, and we merge the results using Reciprocal Rank Fusion (RRF). We have a detailed blog on <a href="https://outcomeschool.com/blog/how-do-query-rewriting-and-multi-query-retrieval-work" target="_blank" rel="noopener">How do Query Rewriting and Multi-Query Retrieval work?</a></p>
+<h3 id="reranking">Reranking</h3>
+<p>The first retrieval is fast but not very accurate. We pull, say, the top 50 chunks. Then we use a smaller, slower, but very accurate model called a <a href="https://outcomeschool.com/blog/how-does-a-reranker-work" target="_blank" rel="noopener"><strong>reranker</strong></a> to score these 50 chunks again. We keep only the top 5.</p>
+<p>A reranker is usually a <strong>cross-encoder</strong> model. The difference from regular vector search is simple. Vector search encodes the question and the chunk separately and then compares the two vectors - this is fast but a bit shallow. A cross-encoder feeds the question and the chunk together into the model and produces a single relevance score - this is slower but much more accurate because the model can directly compare the words in the question against the words in the chunk.</p>
+<p>The two-stage funnel looks like below:</p>
+<div class="hl"><pre><span></span><code>              User Question
+                   |
+                   v
+      +---------------------------+
+      |  Stage 1: Retrieval       |
+      |  (vector + BM25)          |
+      |  Fast, cheap, ~ok recall  |
+      +-------------+-------------+
+                    |
+                    | top 50 chunks
+                    v
+      +---------------------------+
+      |  Stage 2: Reranker        |
+      |  (cross-encoder model)    |
+      |  Slower, very accurate    |
+      +-------------+-------------+
+                    |
+                    | top 5 chunks
+                    v
+                   LLM
+</code></pre></div>
+
+<p>This two-stage retrieval (cheap retrieval + accurate reranking) is the standard for high-quality RAG. Stage 1 casts a wide net cheaply. Stage 2 picks the best ones precisely.</p>
+<p>Examples of rerankers: Cohere Rerank, BGE Reranker, Jina Reranker.</p>
+<p>A reranker is one of the simplest changes that gives a big jump in RAG quality. It also helps with the Lost in the Middle problem (we will see it soon), because sending 5 good chunks is better than sending 50 average ones.</p>
+<h3 id="colbert-and-late-interaction">ColBERT and Late Interaction</h3>
+<p>Now, the following question arises. The cross-encoder reranker is accurate but slow. Vector search is fast but blunt, because it squeezes a whole passage into one single vector and loses word-level detail. Can we get both?</p>
+<p>So, here comes <a href="https://outcomeschool.com/blog/decoding-colbert" target="_blank" rel="noopener"><strong>ColBERT</strong></a> to the rescue. ColBERT keeps <strong>one vector per token</strong> instead of one vector per passage, and matches them with a cheap step called <strong>late interaction</strong>.</p>
+<div class="hl"><pre><span></span><code>  1. Cross-encoder  (accurate, slow)
+
+     query + document together  -&gt;  BERT  -&gt;  score
+     BERT runs once per pair, nothing can be stored ahead of time
+
+
+  2. Single-vector dual encoder  (fast, blunt)
+
+     query     -&gt;  BERT  -&gt;  [ one vector ]
+                                          &gt;--  one dot product  -&gt;  score
+     document  -&gt;  BERT  -&gt;  [ one vector ]
+
+
+  3. Late interaction, ColBERT  (accurate and fast)
+
+     query     -&gt;  BERT  -&gt;  [ v1  v2  v3 ]
+                                          &gt;--  MaxSim  -&gt;  score
+     document  -&gt;  BERT  -&gt;  [ v1  v2  v3  v4  v5 ]
+</code></pre></div>
+
+<p>Here, we can see the difference clearly. Because the document is encoded without seeing the query, every document's vectors can be computed once, offline. At query time, each query token finds its best matching document token (this is called <strong>MaxSim</strong>), and the scores are added up.</p>
+<p>The price is storage. A 100-token passage needs 100 vectors instead of 1, which is 100 times more storage. So, ColBERT buys its accuracy with disk space. We use it as a strong reranker, or for end-to-end retrieval when quality matters more than storage cost.</p>
+<h3 id="agentic-rag">Agentic RAG</h3>
+<p>Standard RAG works for simple questions. But the moment the question gets harder, it breaks down. The librarian only knows how to match words. The librarian cannot think, cannot ask follow-up questions, and cannot decide where to look.</p>
+<p>Standard RAG fails when:</p>
+<ul>
+<li><strong>Multi-hop questions:</strong> "What was the Q4 revenue of the company that acquired Acme in 2023?" - one retrieval cannot answer this.</li>
+<li><strong>Ambiguous queries:</strong> "What about the new policy?" - the system has no idea which policy.</li>
+<li><strong>Multiple data sources:</strong> Some questions need a SQL database, some need a vector store, some need a live web search.</li>
+<li><strong>Bad retrieval quality:</strong> The top retrieved chunks are not relevant. Standard RAG does not know this and just passes them to the LLM.</li>
+</ul>
+<p>So, here comes <a href="https://outcomeschool.com/blog/agentic-rag" target="_blank" rel="noopener"><strong>Agentic RAG</strong></a> to the rescue. We replace the librarian with a researcher.</p>
+<p>In simple words:</p>
+<p><strong>Agentic RAG = RAG + an AI Agent that controls the retrieval steps.</strong></p>
+<p>In Agentic RAG, the agent decides every step:</p>
+<ul>
+<li>Does this question even need retrieval?</li>
+<li>Which tool or data source should we use?</li>
+<li>What should the search query look like?</li>
+<li>Are the retrieved chunks good enough to answer?</li>
+<li>Should we retrieve again with a better query?</li>
+<li>Should we combine results from multiple sources?</li>
+<li>When can we stop and write the final answer?</li>
+</ul>
+<p>The Agentic RAG loop:</p>
+<div class="hl"><pre><span></span><code>User Question
+     |
+     v
++------------------+
+|    AI Agent      |
+|   (the LLM)      |
++------------------+
+     |
+     | thinks: "Do I need to retrieve?
+     |          Which tool? What query?"
+     v
++------------------+
+|  Retrieval Tool  |
+|  (vector / SQL / |
+|   web / graph)   |
++------------------+
+     |
+     | returns chunks
+     v
++------------------+
+|    AI Agent      |
+|   evaluates:     |
+|  "Good enough?"  |
++------------------+
+     |
+     +--- No  --&gt; retrieve again with a new query
+     |
+     +--- Yes --&gt; generate the final answer
+</code></pre></div>
+
+<p>Common patterns of Agentic RAG: <strong><a href="https://outcomeschool.com/blog/react-agent" target="_blank" rel="noopener">ReAct-style RAG</a></strong> (think, act, observe loop), <strong>Self-RAG</strong> (the agent grades its own retrievals), and <strong>Corrective RAG (CRAG)</strong> (the agent recommends a fallback source when the main retrieval is bad).</p>
+<p>The trade-off is real: Agentic RAG has higher latency, higher cost, and is harder to debug. We use Agentic RAG only when standard RAG cannot do the job.</p>
+<p>Let me tabulate the differences between Standard RAG and Agentic RAG for your better understanding so that you can decide which one to use based on your use case.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Standard RAG</th>
+<th>Agentic RAG</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flow</td>
+<td>Fixed pipeline</td>
+<td>Dynamic loop</td>
+</tr>
+<tr>
+<td>Number of retrievals</td>
+<td>One</td>
+<td>Many, as needed</td>
+</tr>
+<tr>
+<td>Tools used</td>
+<td>One (usually vector search)</td>
+<td>Many (vector, SQL, web, and etc.)</td>
+</tr>
+<tr>
+<td>Query rewriting</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Quality check on retrieved chunks</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Multi-hop questions</td>
+<td>Cannot handle</td>
+<td>Can handle</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>Low</td>
+<td>Higher</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Low</td>
+<td>Higher</td>
+</tr>
+<tr>
+<td>Complexity to build</td>
+<td>Simple</td>
+<td>More complex</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="graphrag">GraphRAG</h3>
+<p>Now, let's move to a more advanced form of RAG. Vector RAG is great when the answer lives in one chunk. It struggles when the answer requires connecting facts across many chunks. For questions like "How are these two people connected?" or "What policies apply to all products in this category?", vector search just pulls a few related chunks and the LLM has to guess the connections.</p>
+<p>So, here comes <a href="https://outcomeschool.com/blog/graphrag" target="_blank" rel="noopener"><strong>GraphRAG</strong></a> to the rescue. It solves this problem by building a <strong>knowledge graph</strong> from the corpus first.</p>
+<p>In simple words:</p>
+<p><strong><a href="https://outcomeschool.com/blog/graphrag" target="_blank" rel="noopener">GraphRAG</a> = Knowledge Graph + RAG. Retrieve relationships, not just chunks.</strong></p>
+<p>The flow has two stages.</p>
+<p><strong>Stage 1: Indexing (offline)</strong></p>
+<ul>
+<li>Read every document.</li>
+<li>Use an LLM to extract <strong>entities</strong> (people, products, places, concepts) and <strong>relationships</strong> (who works for whom, what is part of what).</li>
+<li>Store these in a graph database (Neo4j, Memgraph) along with the original text chunks.</li>
+<li>Optionally, group entities into <strong>communities</strong> and generate community summaries.</li>
+</ul>
+<p><strong>Stage 2: Query time</strong></p>
+<ul>
+<li>The user asks a question.</li>
+<li>We extract the entities mentioned in the question.</li>
+<li>We traverse the graph to find related entities, paths, and community summaries.</li>
+<li>We pass those (plus relevant text chunks) to the LLM as context.</li>
+</ul>
+<p>A small example of a knowledge graph extracted from a corpus looks like below:</p>
+<div class="hl"><pre><span></span><code>                +-----------+
+                | Jane Doe  |
+                +-----------+
+                      |
+                      | is_CEO_of
+                      v
+                +-----------+      acquires       +-----------+
+                |  Globex   | -----------------&gt; |   Acme    |
+                |           |     (in 2023)      +-----------+
+                +-----------+
+                      |
+                      | has_report
+                      v
+                +-----------+
+                | Q4 2023   |
+                | revenue   |
+                +-----------+
+
+Question: "Q4 revenue of the company that acquired Acme in 2023?"
+Traversal: Acme &lt;- (acquires) &lt;- Globex -&gt; (has_report) -&gt; Q4 2023 revenue
+</code></pre></div>
+
+<p>The arrows read in active voice: Globex <code>acquires</code> Acme, Globex <code>has_report</code> Q4 2023 revenue, Jane Doe <code>is_CEO_of</code> Globex. To answer the question, we walk <strong>backward</strong> along the <code>acquires</code> edge from Acme (which gives us Globex), then <strong>forward</strong> along the <code>has_report</code> edge (which gives us Q4 2023 revenue).</p>
+<p>Vector RAG would never make this connection in a single retrieval. GraphRAG walks the edges and finds the answer by following the relationships.</p>
+<p>GraphRAG is much better at:</p>
+<ul>
+<li>Multi-hop questions ("What was the Q4 revenue of the company that acquired Acme?")</li>
+<li>Holistic summaries ("What are the main themes in this dataset?")</li>
+<li>Entity-centric queries ("Show me everything related to Customer X")</li>
+</ul>
+<p>The trade-off: GraphRAG is much more expensive to index (every document goes through LLM extraction) and harder to update incrementally. We use it when relationships matter and the data is fairly stable.</p>
+<p>Microsoft Research's GraphRAG project is the most well-known implementation. Other tools: LlamaIndex Knowledge Graph Index, Neo4j LLM Graph Builder.</p>
+<p>In short:</p>
+<ul>
+<li><strong>Vector RAG</strong> is best for "find the chunk that talks about X".</li>
+<li><strong>GraphRAG</strong> is best for "explain how X, Y, and Z are connected".</li>
+</ul>
+<p>In production, the two are often used together.</p>
+<h3 id="vectorless-rag">Vectorless RAG</h3>
+<p>Now, let's see the opposite direction. Vector RAG has some real problems:</p>
+<ul>
+<li><strong>Chunking breaks the meaning.</strong> "Dental treatment is covered" can land in one chunk, and "All treatments in Chapter 3 apply only after a waiting period of one year" in another. The system picks the first one and gives a confidently wrong answer.</li>
+<li><strong>Similar is not the same as correct.</strong> In "Which policy does <strong>not</strong> cover dental treatment?", the tiny word "not" barely moves the numbers.</li>
+<li><strong>Special words and numbers suffer.</strong> <code>Clause 14.2.b</code> and <code>Clause 14.3.b</code> look almost identical to an embedding model.</li>
+<li><strong>We cannot explain the result.</strong> When a wrong chunk is picked, the vector database cannot tell us why.</li>
+</ul>
+<p>So, here comes <a href="https://outcomeschool.com/blog/vectorless-rag" target="_blank" rel="noopener"><strong>Vectorless RAG</strong></a> to the rescue.</p>
+<p><strong>Vectorless RAG = RAG without the vectors.</strong> Instead of searching by number similarity, we let the LLM itself look at the structure of the document and decide which part to open, exactly the way a human finds an answer in a book.</p>
+<p>Suppose we buy a washing machine and want to know about the warranty. We get a 200-page manual. We do not measure the similarity of anything. We open the table of contents, see "Chapter 9: Warranty and Service", jump to page 154, and read it. That is the whole idea.</p>
+<p>It works in two phases:</p>
+<ul>
+<li><strong>Preparing the document:</strong> We build a tree out of the document, which is the same thing as a table of contents. For every node, we store the title, a one or two line summary, and the location of the real text. We do not cut anything.</li>
+<li><strong>Answering the question:</strong> We show the LLM only the top level of the tree and ask which chapters can hold the answer. We open only those chapters and ask again. We keep going down, level by level (this is called <strong>tree search</strong>), until we reach the right sections. Then we send the full text of those sections to the LLM to write the final answer, along with the section number it used.</li>
+</ul>
+<p>Let me tabulate the differences between Vector RAG and Vectorless RAG for your better understanding so that you can decide which one to use based on your use case.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Vector RAG</th>
+<th>Vectorless RAG</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Needs an embedding model and a vector database.</td>
+<td>Needs neither.</td>
+</tr>
+<tr>
+<td>Documents are cut into fixed size chunks.</td>
+<td>Documents are kept whole and read section by section.</td>
+</tr>
+<tr>
+<td>Search by measuring distance between numbers.</td>
+<td>Search by the LLM reading titles and summaries.</td>
+</tr>
+<tr>
+<td>No reasoning during the search.</td>
+<td>Reasoning at every step of the search.</td>
+</tr>
+<tr>
+<td>Very fast and very cheap for each question.</td>
+<td>Slower and costlier, because it needs a few LLM calls.</td>
+</tr>
+<tr>
+<td>Hard to explain why a chunk was picked.</td>
+<td>Easy to explain, because the LLM gives its reason.</td>
+</tr>
+<tr>
+<td>Scales very well to millions of documents.</td>
+<td>Works best on long and well structured documents.</td>
+</tr>
+<tr>
+<td>Struggles with exact codes, numbers, and negation.</td>
+<td>Handles exact codes, numbers, and negation well.</td>
+</tr>
+</tbody>
+</table></div>
+<p>We must use <strong>Vector RAG</strong> for a very large number of short documents where speed and low cost matter, like a help center with a million articles. We must use <strong>Vectorless RAG</strong> for long, well structured documents where a wrong answer is expensive, like insurance policies, legal contracts, annual reports, and technical manuals. Many strong systems use both: a cheap vector or keyword search narrows millions of documents down to twenty, and then tree search finds the exact section inside those twenty.</p>
+<p>To learn RAG, Vector Databases, embeddings, and retrieval pipelines end to end with hands-on projects, check out the <a href="https://outcomeschool.com/program/ai-and-machine-learning" target="_blank" rel="noopener">AI and Machine Learning Program</a> by Outcome School.</p><div class="endrow"><a class="gh" href="https://github.com/amitshekhariitbhu/ai-system-design#rag-retrieval-augmented-generation" target="_blank" rel="noopener">View on GitHub</a></div><nav class="pager"><a class="prev" href="/vector-database"><small>Previous</small>Vector Database</a><a class="next" href="/context-window-management"><small>Next</small>Context Window Management</a></nav></article>
+    <nav class="otp" aria-label="On this page"><p>On this page</p><ul><li><a href="#document-parsing-and-ingestion">Document Parsing and Ingestion</a></li><li><a href="#chunking-strategies">Chunking Strategies</a></li><li><a href="#hybrid-search">Hybrid Search</a></li><li><a href="#query-transformation-with-hyde">Query Transformation with HyDE</a></li><li><a href="#reranking">Reranking</a></li><li><a href="#colbert-and-late-interaction">ColBERT and Late Interaction</a></li><li><a href="#agentic-rag">Agentic RAG</a></li><li><a href="#graphrag">GraphRAG</a></li><li><a href="#vectorless-rag">Vectorless RAG</a></li></ul></nav>
+  </main>
+</div>
+<footer class="foot">
+  <div>
+    <p><b>AI System Design</b> is written and maintained by Amit Shekhar, founder of <a href="https://outcomeschool.com" target="_blank" rel="noopener">Outcome School</a>. This site is an unofficial web edition of the <a href="https://github.com/amitshekhariitbhu/ai-system-design" target="_blank" rel="noopener">open-source guide on GitHub</a>, published under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a>. Copyright © 2026 Outcome School.</p>
+    <p>More: <a href="https://outcomeschool.com/blog" target="_blank" rel="noopener">Outcome School blog</a> · <a href="https://github.com/amitshekhariitbhu/ai-engineering-interview-questions" target="_blank" rel="noopener">AI Engineering Interview Questions</a> · <a href="https://github.com/amitshekhariitbhu/ai-engineering-course" target="_blank" rel="noopener">AI Engineering Course</a></p>
+  </div>
+</footer>
+<div class="search" hidden role="dialog" aria-modal="true" aria-label="Search">
+  <div class="sbox">
+    <input id="q" type="search" placeholder="Search chapters and topics, e.g. KV cache" autocomplete="off">
+    <ul id="results" role="listbox"></ul>
+    <p class="shint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
+  </div>
+</div>
+<div class="scrim" hidden></div>
+<script src="/assets/search.js" defer></script>
+<script src="/assets/app.js" defer></script>
+
+</body>
+</html>

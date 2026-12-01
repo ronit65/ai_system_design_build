@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Inference Optimization · AI System Design</title>
+<meta name="description" content="Once our model is in production, we still want to make it faster and cheaper. Modern inference servers use a combination of the following techniques. We ha">
+<meta property="og:title" content="Inference Optimization · AI System Design">
+<meta property="og:description" content="Once our model is in production, we still want to make it faster and cheaper. Modern inference servers use a combination of the following techniques. We ha">
+<meta property="og:type" content="article">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/hl.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapters" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>AI System Design</a>
+  <button class="search-btn" aria-label="Search the guide"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search the guide</span><kbd>/</kbd></button>
+  <a class="ghlink" href="https://github.com/amitshekhariitbhu/ai-system-design" target="_blank" rel="noopener" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a>
+  <button class="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36A5.5 5.5 0 0 1 13.36 3.1 9 9 0 0 0 12 3z"/></svg></button>
+</header>
+<div class="shell">
+  <aside id="side" class="side"><nav aria-label="Chapters"><details class="part"><summary>Getting started</summary><ul><li><a href="/about-this-ai-system-design-guide">About This AI System Design Guide</a></li><li><a href="/what-is-ai-system-design">What is AI System Design?</a></li><li><a href="/who-is-this-ai-system-design-guide-for">Who is This AI System Design Guide For?</a></li><li><a href="/what-will-we-learn-in-this-ai-system-design-guide">What Will We Learn in This AI System Design Guide?</a></li><li><a href="/how-to-use-this-ai-system-design-guide">How to Use This AI System Design Guide</a></li><li><a href="/ai-system-design-learning-path">AI System Design Learning Path</a></li><li><a href="/why-study-ai-system-design">Why study AI System Design?</a></li><li><a href="/how-is-ai-system-design-different-from-regular-system-design">How is AI System Design different from regular System Design?</a></li><li><a href="/llm-recap">LLM Recap</a></li><li><a href="/the-big-picture">The Big Picture</a></li></ul></details><details class="part"><summary>Inference foundations</summary><ul><li><a href="/inference-server">Inference Server</a></li><li><a href="/ai-hardware-gpu-tpu-and-lpu">AI Hardware: GPU, TPU, and LPU</a></li><li><a href="/tokens-latency-and-throughput">Tokens, Latency, and Throughput</a></li><li><a href="/prefill-and-decode-the-two-phases-of-llm-inference">Prefill and Decode: The Two Phases of LLM Inference</a></li></ul></details><details class="part"><summary>Scaling</summary><ul><li><a href="/scaling-ai-systems">Scaling AI Systems</a></li><li><a href="/auto-scaling-for-ai">Auto Scaling for AI</a></li><li><a href="/back-of-the-envelope-estimation-for-ai">Back-of-the-envelope Estimation for AI</a></li><li><a href="/load-balancing-for-llm-servers">Load Balancing for LLM Servers</a></li></ul></details><details class="part"><summary>Caching and routing</summary><ul><li><a href="/caching-in-ai">Caching in AI</a></li><li><a href="/llm-routing-model-routing">LLM Routing (Model Routing)</a></li></ul></details><details class="part"><summary>Retrieval and RAG</summary><ul><li><a href="/vector-database">Vector Database</a></li><li><a href="/rag-retrieval-augmented-generation">RAG (Retrieval Augmented Generation)</a></li><li><a href="/context-window-management">Context Window Management</a></li><li><a href="/embeddings-pipeline">Embeddings Pipeline</a></li></ul></details><details class="part"><summary>Serving infrastructure</summary><ul><li><a href="/streaming-responses">Streaming Responses</a></li><li><a href="/async-processing-for-long-ai-tasks">Async Processing for Long AI Tasks</a></li><li><a href="/message-queues-in-ai-systems">Message Queues in AI Systems</a></li><li><a href="/rate-limiting-in-ai">Rate Limiting in AI</a></li><li><a href="/ai-gateway">AI Gateway</a></li></ul></details><details class="part"><summary>AI agents</summary><ul><li><a href="/ai-agents-and-agentic-systems">AI Agents and Agentic Systems</a></li><li><a href="/tool-calling">Tool Calling</a></li><li><a href="/model-context-protocol-mcp">Model Context Protocol (MCP)</a></li><li><a href="/agent-skills">Agent Skills</a></li><li><a href="/structured-output">Structured Output</a></li><li><a href="/memory-for-ai-agents">Memory for AI Agents</a></li><li><a href="/multi-agent-systems">Multi-Agent Systems</a></li></ul></details><details class="part"><summary>Multimodal and voice</summary><ul><li><a href="/multimodal-systems">Multimodal Systems</a></li></ul></details><details class="part"><summary>Safety and privacy</summary><ul><li><a href="/guardrails-and-safety">Guardrails and Safety</a></li><li><a href="/data-privacy-and-compliance">Data Privacy and Compliance</a></li></ul></details><details class="part"><summary>Quality</summary><ul><li><a href="/observability-in-ai-systems">Observability in AI Systems</a></li><li><a href="/evaluation-pipeline">Evaluation Pipeline</a></li><li><a href="/prompt-management">Prompt Management</a></li></ul></details><details class="part" open><summary>Cost and performance</summary><ul><li><a href="/cost-optimization">Cost Optimization</a></li><li><a href="/multi-tenancy">Multi-Tenancy</a></li><li><a href="/fine-tuning-infrastructure">Fine-Tuning Infrastructure</a></li><li><a href="/inference-optimization" aria-current=page>Inference Optimization</a></li><li><a href="/fault-tolerance">Fault Tolerance</a></li></ul></details><details class="part"><summary>Interview playbook</summary><ul><li><a href="/how-to-solve-any-ai-system-design-problem">How to Solve Any AI System Design Problem</a></li><li><a href="/real-world-ai-system-case-studies">Real-World AI System Case Studies</a></li><li><a href="/ai-system-design-interview-questions">AI System Design Interview Questions</a></li><li><a href="/quick-summary">Quick Summary</a></li><li><a href="/ai-system-design-key-concepts-glossary">AI System Design Key Concepts Glossary</a></li><li><a href="/ai-system-design-faqs">AI System Design FAQs</a></li></ul></details></nav></aside>
+  <main id="main" class="main">
+    <article class="doc"><p class="crumb"><a href="/#parts">Cost and performance</a><span>Chapter 46 of 53</span></p><h1>Inference Optimization</h1><p>Once our model is in production, we still want to make it faster and cheaper. Modern inference servers use a combination of the following techniques. We have a detailed blog on <a href="https://outcomeschool.com/blog/llm-inference-optimization" target="_blank" rel="noopener">LLM Inference Optimization</a> that walks through all of them.</p>
+<p>Let me tabulate which technique helps which phase for your better understanding.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Main target</th>
+<th>What it improves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KV cache</td>
+<td>Decode</td>
+<td>Makes decode fast by avoiding recomputation</td>
+</tr>
+<tr>
+<td>Continuous batching</td>
+<td>Both phases</td>
+<td>Throughput (more users served together)</td>
+</tr>
+<tr>
+<td>Chunked prefill</td>
+<td>Serving smoothness for other users</td>
+<td>Prevents long prefills from stalling ongoing streaming</td>
+</tr>
+<tr>
+<td>Prefix caching</td>
+<td>Prefill</td>
+<td>TTFT (skips redundant prompt processing)</td>
+</tr>
+<tr>
+<td>Disaggregated serving</td>
+<td>Both phases</td>
+<td>TTFT and TPOT independently, at scale</td>
+</tr>
+<tr>
+<td>Speculative decoding</td>
+<td>Decode</td>
+<td>TPOT (faster token generation)</td>
+</tr>
+<tr>
+<td>PagedAttention</td>
+<td>KV cache memory</td>
+<td>Throughput (bigger batches, less waste)</td>
+</tr>
+</tbody>
+</table></div>
+<p>When we want a faster first word, we look at the prefill side. When we want faster streaming or more users at once, we look at the decode side.</p>
+<h3 id="quantization">Quantization</h3>
+<p>Models store their weights as 16-bit or 32-bit floating point numbers. <a href="https://outcomeschool.com/blog/how-does-model-quantization-work" target="_blank" rel="noopener"><strong>Model Quantization</strong></a> compresses these to 8-bit or even 4-bit. The model becomes smaller and faster, with a small drop in quality.</p>
+<p>Example: Llama 70B in 16-bit takes 140 GB. In 4-bit it takes only 35 GB. It now fits in a single A100 instead of needing 2.</p>
+<p>Quantization also speeds up decode directly. Remember, decode is memory-bandwidth-bound. Smaller weights mean less data to move from memory for every token.</p>
+<p>Common quantization formats: INT8, FP8, AWQ, GPTQ, <a href="https://outcomeschool.com/blog/how-does-gguf-work" target="_blank" rel="noopener">GGUF</a>.</p>
+<h3 id="continuous-batching">Continuous Batching</h3>
+<p>In a naive setup, the inference server processes requests one by one. The GPU is underused.</p>
+<p>In <a href="https://outcomeschool.com/blog/continuous-batching-in-llms" target="_blank" rel="noopener">continuous batching</a>, the server processes many requests at the same time, packing them together at every step. As soon as one request finishes, a new one fills its place in the batch. The GPU stays busy.</p>
+<p>The difference between a naive batch and continuous batching looks like below:</p>
+<div class="hl"><pre><span></span><code>Naive batching (the whole batch waits for the slowest request)
+
+   Step 1:  [ R1  R2  R3  R4 ]    all four generating tokens
+   Step 2:  [ R1  R2  R3  R4 ]    R3 finishes its last token
+   Step 3:  [ R1  R2  --  R4 ]    R3's slot now wasted
+   Step 4:  [ R1  --  --  R4 ]    R2 finishes, slot 2 also wasted
+   Step 5:  [ --  --  --  R4 ]    R1 finishes, only R4 remains
+   Step 6:  [ R5  R6  R7  R8 ]    R4 finally finishes; new batch starts
+
+
+Continuous batching (vLLM-style)
+
+   Step 1:  [ R1  R2  R3  R4 ]    all four generating tokens
+   Step 2:  [ R1  R2  R3  R4 ]    R3 finishes
+   Step 3:  [ R1  R2  R5  R4 ]    R5 fills the slot immediately
+   Step 4:  [ R1  R6  R5  R4 ]    R2 finishes -&gt; R6 fills it
+   Step 5:  [ R7  R6  R5  R4 ]    R1 finishes -&gt; R7 fills it
+            ...                    GPU stays full at every step
+</code></pre></div>
+
+<p>This is the single biggest win in inference optimization. vLLM is famous because it does continuous batching very well.</p>
+<h3 id="speculative-decoding">Speculative Decoding</h3>
+<p><a href="https://outcomeschool.com/blog/speculative-decoding" target="_blank" rel="noopener"><strong>Speculative Decoding</strong></a> is a technique where we first guess the next few tokens quickly, and then ask the big model to verify all those guesses in one single run. We use a small fast model (the draft model) to predict the next few tokens, and then the big model (the target model) verifies them in one step. Most of the time, the small model is right, so we save many big-model passes.</p>
+<p>Why does this work? Because decode is memory-bandwidth-bound. Checking 4 tokens in one pass costs almost the same as generating 1 token, since the big cost is reading the weights from memory, not the math.</p>
+<p>The flow looks like below:</p>
+<div class="hl"><pre><span></span><code>Step 1: Small draft model proposes K tokens (fast)
+
+   Draft model -&gt; "The cat sat on"      (K = 4 tokens, cheap)
+
+
+Step 2: Big model verifies all K tokens in ONE forward pass (in parallel)
+
+   Big model  -&gt; [verify "The"] [verify "cat"] [verify "sat"] [verify "on"]
+                     accept        accept        reject         (skip)
+                                                   |
+                                                   v
+                                       Big model's correction: "ran"
+
+
+Step 3: Keep the accepted prefix + the correction
+
+   Output: "The cat ran"      (3 tokens produced using 1 big-model pass)
+</code></pre></div>
+
+<p>Here, we can see that 3 tokens were generated using only 1 expensive big-model pass instead of 3. The longer the draft is correct, the bigger the saving.</p>
+<p>This makes generation 2x to 3x faster on the same GPU. And with the right acceptance rule (rejection sampling), the output quality stays exactly the same as the big model alone.</p>
+<p>There are several ways to make the guesses:</p>
+<ul>
+<li><strong>Draft model:</strong> A small model from the same family proposes the tokens. The classic approach.</li>
+<li><strong><a href="https://outcomeschool.com/blog/n-gram-speculation-in-llms" target="_blank" rel="noopener">N-gram Speculation</a>:</strong> No extra model at all. It guesses the next tokens by looking up the text already seen in the prompt. Great for tasks that copy a lot from the input, like code editing, summarization, and RAG.</li>
+<li><strong><a href="https://outcomeschool.com/blog/decoding-medusa" target="_blank" rel="noopener">Medusa</a>:</strong> Adds several extra heads to the big model itself, each guessing a different future token at once.</li>
+<li><strong><a href="https://outcomeschool.com/blog/decoding-eagle" target="_blank" rel="noopener">EAGLE</a>:</strong> Drafts at the feature level (the model's internal numbers) instead of the token level, which gives more accurate guesses.</li>
+</ul>
+<p><strong>Note:</strong> Speculative decoding helps most when the GPU has spare compute, which means at low to medium batch sizes. At very high batch sizes, the GPU is already busy, and the gain gets smaller.</p>
+<h3 id="test-time-compute-inference-time-scaling">Test-time Compute (Inference-time Scaling)</h3>
+<p>Now, let's discuss one of the biggest changes in how we make models smarter. Until 2024, the only known lever was to make the model bigger and train it longer. In 2026, we have a second lever: spend more compute <em>at inference time</em>, when the model is actually answering a question. This is called <strong>test-time compute</strong> or <strong>inference-time scaling</strong>.</p>
+<p><a href="https://outcomeschool.com/blog/large-reasoning-models" target="_blank" rel="noopener">Large Reasoning Models (LRMs)</a> like OpenAI's o1 and o3, and DeepSeek-R1, were the first to use this at scale. They generate 10x to 100x more tokens per query than a normal chat model, with most of those tokens being hidden "thinking" tokens that the model produces before it answers. The result: dramatically better quality on hard problems (math, code, science) for the same model size.</p>
+<p>There are three common patterns:</p>
+<ul>
+<li><strong>Sequential scaling:</strong> The model thinks step by step, longer and longer, before answering. This is what reasoning models do internally.</li>
+<li><strong>Parallel scaling:</strong> Run the model multiple times in parallel and pick the best (or vote across them). Good when we can verify the answer (code that passes tests, a math proof).</li>
+<li><strong>Hybrid scaling:</strong> Combine both. Generate many parallel chains of thought, then pick the most consistent.</li>
+</ul>
+<p>The three patterns look like below:</p>
+<div class="hl"><pre><span></span><code>Sequential scaling (one long thinking chain)
+
+   Question --&gt; [think... think... think... think...] --&gt; Answer
+
+
+Parallel scaling (many short chains, vote or pick best)
+
+   Question --+-&gt; [think...] --&gt; Answer 1 --+
+              |                              |
+              +-&gt; [think...] --&gt; Answer 2 --+--&gt; Pick best / Vote --&gt; Answer
+              |                              |
+              +-&gt; [think...] --&gt; Answer 3 --+
+
+
+Hybrid scaling (many long chains, most consistent wins)
+
+   Question --+-&gt; [think long...] --&gt; Answer 1 --+
+              |                                   |
+              +-&gt; [think long...] --&gt; Answer 2 --+--&gt; Most consistent --&gt; Answer
+              |                                   |
+              +-&gt; [think long...] --&gt; Answer 3 --+
+</code></pre></div>
+
+<p>System design implications:</p>
+<ul>
+<li><strong>Inference demand explodes.</strong> Industry projections put inference demand far above training demand by 2026 (some hardware vendors quote 100x or more). We need to plan GPU capacity around inference, not training.</li>
+<li><strong>Batching gets harder.</strong> A reasoning request can generate 50,000 output tokens. Mixing it in the same batch as a 200-token chat request kills throughput.</li>
+<li><strong>Two-tier hardware.</strong> Many teams now run a fast pool for normal chat and a separate pool for reasoning queries.</li>
+<li><strong>Per-request budgets.</strong> Reasoning quality keeps improving with more thinking, but cost grows linearly. Production systems set a token budget per request and stop the model when it is reached.</li>
+<li><strong>User experience.</strong> Reasoning latency can be 30 seconds to several minutes. We show "Thinking..." spinners or stream the visible answer once the thinking is done.</li>
+</ul>
+<p>The takeaway is simple. The big system design challenge in 2026 is no longer how we scale training. It is how we give each query more thinking time without burning the monthly budget.</p>
+<h3 id="flash-attention">Flash Attention</h3>
+<p><a href="https://outcomeschool.com/blog/decoding-flash-attention" target="_blank" rel="noopener">Flash Attention</a> is one of the most important optimizations inside almost every modern LLM today. It computes the <strong>same</strong> attention that Transformers already use, but in a much faster and more memory-efficient way. It does not change the math. It does not change the result. It only changes <strong>how</strong> the attention is computed on the GPU.</p>
+<p>Put simply, <strong>Flash Attention is the same attention, computed in a much smarter way on the GPU.</strong></p>
+<p>To understand why this matters, we must first understand GPU memory. A GPU has two types of memory:</p>
+<ul>
+<li><strong>HBM (High Bandwidth Memory):</strong> Large but slower. It can hold tens of gigabytes, but reading from it is slow compared to compute speed.</li>
+<li><strong>SRAM (Static RAM):</strong> Small but very fast on-chip memory. Reading from SRAM is roughly 10 to 20 times faster than reading from HBM, but it can only hold a few hundred kilobytes.</li>
+</ul>
+<p>Think of HBM as a huge library on another floor, and SRAM as a small desk right in front of us. Walking to the library takes time. Reading on the desk is instant.</p>
+<p>Standard attention creates a giant N×N attention score matrix in HBM, where N is the number of tokens. For 4,000 tokens that is 16 million entries, for 100,000 tokens that is 10 billion entries. The same matrix is then read back, written back, and read again as softmax and the V multiplication happen. The GPU is not slow at math - it spends most of its time waiting for data to arrive from slow memory.</p>
+<p>Flash Attention says: <strong>why store the giant N×N matrix in HBM at all? Let's compute attention in small blocks (tiling) that fit inside SRAM, and never write the full matrix to HBM.</strong> It uses a clever trick called <strong>online softmax</strong> that computes softmax block by block by tracking a running max and a running sum, with the same final result as standard softmax.</p>
+<p>Let's put this into perspective with real numbers for 4,000 tokens:</p>
+<ul>
+<li><strong>Standard attention:</strong> ~64 million entries moved between HBM and SRAM</li>
+<li><strong>Flash Attention:</strong> ~17 million entries moved</li>
+</ul>
+<p>That is roughly 4 times less data movement, and the gap grows even larger as the sequence grows. Flash Attention is typically <strong>2x to 4x faster</strong> than standard attention for long sequences, with <strong>exactly the same output</strong>. There is no quality loss. This is what makes today's long context windows possible. <strong>Flash Attention 2</strong> and <strong>Flash Attention 3</strong> push this even further with better GPU utilization on modern hardware.</p>
+<p>I personally believe that Flash Attention is one of the most elegant pieces of systems engineering in modern AI. It takes the same math, keeps the same result, and still makes everything run much faster on the same hardware. It makes our life easier.</p>
+<h3 id="mixture-of-experts-moe">Mixture of Experts (MoE)</h3>
+<p><a href="https://outcomeschool.com/blog/mixture-of-experts" target="_blank" rel="noopener">Mixture of Experts</a> is an architecture trick that lets us build huge models without paying the full inference cost. Many of today's most powerful LLMs - Mixtral, DeepSeek-V3, and several frontier models - use MoE inside.</p>
+<p>In simple words:</p>
+<p><strong>Mixture of Experts = Many small expert networks + A router that picks which ones to use.</strong></p>
+<p>Think of it like a hospital. A hospital does not have one doctor who treats every patient. It has many specialists - a heart specialist, a skin specialist, a brain specialist. When a patient walks in, a receptionist (the router) sends them to the right specialist (the expert). The patient does not need to meet every doctor. They only meet the ones who are relevant to their problem.</p>
+<p>Inside the Transformer, MoE replaces the <a href="https://outcomeschool.com/blog/feed-forward-networks-in-llms" target="_blank" rel="noopener">feed-forward</a> sub-layer with <strong>many small experts</strong> sitting side by side - 8 experts, 64 experts, or even 128 experts. A tiny <strong>router</strong> network scores all experts for each token and picks the <strong>top-k</strong> (usually top-2). Only the picked experts run. The other experts stay idle for that token.</p>
+<p>Here is a simple visual of the router picking experts. Suppose for this token, the router picks <strong>E3</strong> and <strong>E5</strong>:</p>
+<div class="hl"><pre><span></span><code>                          Token
+                            |
+                         Router
+                            |
+         +------+------+----+----+------+------+
+         |      |      |         |      |      |
+         v      v      v         v      v      v
+        E1     E2   [ E3 ]      E4   [ E5 ]   ... E8
+                      |                |
+                      v                v
+                    Out_3            Out_5
+                       \             /
+                        \           /
+                         \         /
+                       Weighted Sum
+                         (Combined)
+                             |
+                             v
+                          Output
+</code></pre></div>
+
+<p>Only the picked experts run. The rest stay idle. The final output is a weighted sum of the picked experts' outputs, where the weights come from the router's scores.</p>
+<p>This means a model can have a huge total parameter count but only use a fraction per token. <strong>Mixtral 8x7B</strong> has 8 experts and a total size of about 47 billion parameters, but only about 13 billion are active per token. The model is fast like a 13B model but smart like a 47B model.</p>
+<p>For AI System Design, MoE matters because it changes our cost and capacity numbers. We have to plan GPU memory for the <strong>total parameters</strong> (all experts must be loaded into memory), but our compute budget is set by <strong>active parameters</strong> (only the picked experts run per token). So we get the smartness of a very large model while paying the per-token compute of a much smaller one.</p>
+<h3 id="model-distillation">Model Distillation</h3>
+<p>Now, let's look at a different way to speed things up. So far, we have talked about making the same model run faster. There is another option: replace the big model with a smaller one that has been trained to copy the big one's behavior.</p>
+<p>This is called <a href="https://outcomeschool.com/blog/how-does-knowledge-distillation-work" target="_blank" rel="noopener"><strong>knowledge distillation</strong></a> (or just distillation).</p>
+<p>In short, <strong>distillation trains a small "student" model to imitate a big "teacher" model.</strong></p>
+<p>The flow is straightforward. First, we pick a big, expensive teacher model (like GPT-5.5 or Claude Opus 4.8). Then, we feed it lots of prompts and capture both the answers and the soft probabilities. After that, we train a small student model to produce the same outputs on the same inputs. Finally, we deploy the student in production.</p>
+<p>The student is much smaller (often 10x to 100x smaller), much cheaper, and much faster. For narrow tasks, the student can match or get very close to the teacher's quality. DeepSeek-R1's distilled variants are a famous recent example - they approached GPT-4-class reasoning on many benchmarks in models small enough to run on a laptop.</p>
+<p>Distillation is different from quantization. Quantization keeps the same model and shrinks the precision of its weights. Distillation creates a brand-new, smaller model.</p>
+<p>When to use distillation:</p>
+<ul>
+<li>We have a high-volume, narrow task (classification, summarization, extraction).</li>
+<li>Per-token cost of the big model is too high.</li>
+<li>We want to run the model on edge devices.</li>
+<li>We need predictable, low latency.</li>
+</ul>
+<p>The catch: distillation only works well for narrow tasks. A small student cannot match a big teacher across the full range of capabilities. If we need general intelligence, stick with the big model.</p>
+<h3 id="grouped-query-attention-gqa">Grouped Query Attention (GQA)</h3>
+<p>In standard <a href="https://outcomeschool.com/blog/multi-head-attention-in-transformers" target="_blank" rel="noopener">Multi-Head Attention</a>, each attention head has its own Q, K, and V. This is great for quality, but it makes the KV Cache very large during inference. For a model with 64 heads and a 100,000-token context, the KV Cache becomes huge.</p>
+<p><a href="https://outcomeschool.com/blog/grouped-query-attention" target="_blank" rel="noopener">Grouped Query Attention</a> keeps the same set of Queries, but it makes groups of heads share one Key and one Value. This shrinks the KV Cache by a lot while keeping the quality very close to Multi-Head Attention.</p>
+<p>Simply put, <strong>Grouped Query Attention gives near Multi-Head Attention quality with a much smaller KV Cache by having groups of heads share Keys and Values.</strong></p>
+<p>This matters in production because a smaller KV Cache means the same GPU can serve many more concurrent users with long contexts.</p>
+<p>Together, these techniques are why modern inference servers can serve 1 million-token contexts with reasonable cost and latency.</p><div class="endrow"><a class="gh" href="https://github.com/amitshekhariitbhu/ai-system-design#inference-optimization" target="_blank" rel="noopener">View on GitHub</a></div><nav class="pager"><a class="prev" href="/fine-tuning-infrastructure"><small>Previous</small>Fine-Tuning Infrastructure</a><a class="next" href="/fault-tolerance"><small>Next</small>Fault Tolerance</a></nav></article>
+    <nav class="otp" aria-label="On this page"><p>On this page</p><ul><li><a href="#quantization">Quantization</a></li><li><a href="#continuous-batching">Continuous Batching</a></li><li><a href="#speculative-decoding">Speculative Decoding</a></li><li><a href="#test-time-compute-inference-time-scaling">Test-time Compute (Inference-time Scaling)</a></li><li><a href="#flash-attention">Flash Attention</a></li><li><a href="#mixture-of-experts-moe">Mixture of Experts (MoE)</a></li><li><a href="#model-distillation">Model Distillation</a></li><li><a href="#grouped-query-attention-gqa">Grouped Query Attention (GQA)</a></li></ul></nav>
+  </main>
+</div>
+<footer class="foot">
+  <div>
+    <p><b>AI System Design</b> is written and maintained by Amit Shekhar, founder of <a href="https://outcomeschool.com" target="_blank" rel="noopener">Outcome School</a>. This site is an unofficial web edition of the <a href="https://github.com/amitshekhariitbhu/ai-system-design" target="_blank" rel="noopener">open-source guide on GitHub</a>, published under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a>. Copyright © 2026 Outcome School.</p>
+    <p>More: <a href="https://outcomeschool.com/blog" target="_blank" rel="noopener">Outcome School blog</a> · <a href="https://github.com/amitshekhariitbhu/ai-engineering-interview-questions" target="_blank" rel="noopener">AI Engineering Interview Questions</a> · <a href="https://github.com/amitshekhariitbhu/ai-engineering-course" target="_blank" rel="noopener">AI Engineering Course</a></p>
+  </div>
+</footer>
+<div class="search" hidden role="dialog" aria-modal="true" aria-label="Search">
+  <div class="sbox">
+    <input id="q" type="search" placeholder="Search chapters and topics, e.g. KV cache" autocomplete="off">
+    <ul id="results" role="listbox"></ul>
+    <p class="shint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
+  </div>
+</div>
+<div class="scrim" hidden></div>
+<script src="/assets/search.js" defer></script>
+<script src="/assets/app.js" defer></script>
+
+</body>
+</html>

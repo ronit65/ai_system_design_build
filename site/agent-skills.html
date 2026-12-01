@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agent Skills · AI System Design</title>
+<meta name="description" content="MCP gives the agent reach. But reach is not enough. The agent also needs to know our way of doing things - our steps, our format, our checklists. Stuffing ">
+<meta property="og:title" content="Agent Skills · AI System Design">
+<meta property="og:description" content="MCP gives the agent reach. But reach is not enough. The agent also needs to know our way of doing things - our steps, our format, our checklists. Stuffing ">
+<meta property="og:type" content="article">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/hl.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapters" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>AI System Design</a>
+  <button class="search-btn" aria-label="Search the guide"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search the guide</span><kbd>/</kbd></button>
+  <a class="ghlink" href="https://github.com/amitshekhariitbhu/ai-system-design" target="_blank" rel="noopener" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a>
+  <button class="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36A5.5 5.5 0 0 1 13.36 3.1 9 9 0 0 0 12 3z"/></svg></button>
+</header>
+<div class="shell">
+  <aside id="side" class="side"><nav aria-label="Chapters"><details class="part"><summary>Getting started</summary><ul><li><a href="/about-this-ai-system-design-guide">About This AI System Design Guide</a></li><li><a href="/what-is-ai-system-design">What is AI System Design?</a></li><li><a href="/who-is-this-ai-system-design-guide-for">Who is This AI System Design Guide For?</a></li><li><a href="/what-will-we-learn-in-this-ai-system-design-guide">What Will We Learn in This AI System Design Guide?</a></li><li><a href="/how-to-use-this-ai-system-design-guide">How to Use This AI System Design Guide</a></li><li><a href="/ai-system-design-learning-path">AI System Design Learning Path</a></li><li><a href="/why-study-ai-system-design">Why study AI System Design?</a></li><li><a href="/how-is-ai-system-design-different-from-regular-system-design">How is AI System Design different from regular System Design?</a></li><li><a href="/llm-recap">LLM Recap</a></li><li><a href="/the-big-picture">The Big Picture</a></li></ul></details><details class="part"><summary>Inference foundations</summary><ul><li><a href="/inference-server">Inference Server</a></li><li><a href="/ai-hardware-gpu-tpu-and-lpu">AI Hardware: GPU, TPU, and LPU</a></li><li><a href="/tokens-latency-and-throughput">Tokens, Latency, and Throughput</a></li><li><a href="/prefill-and-decode-the-two-phases-of-llm-inference">Prefill and Decode: The Two Phases of LLM Inference</a></li></ul></details><details class="part"><summary>Scaling</summary><ul><li><a href="/scaling-ai-systems">Scaling AI Systems</a></li><li><a href="/auto-scaling-for-ai">Auto Scaling for AI</a></li><li><a href="/back-of-the-envelope-estimation-for-ai">Back-of-the-envelope Estimation for AI</a></li><li><a href="/load-balancing-for-llm-servers">Load Balancing for LLM Servers</a></li></ul></details><details class="part"><summary>Caching and routing</summary><ul><li><a href="/caching-in-ai">Caching in AI</a></li><li><a href="/llm-routing-model-routing">LLM Routing (Model Routing)</a></li></ul></details><details class="part"><summary>Retrieval and RAG</summary><ul><li><a href="/vector-database">Vector Database</a></li><li><a href="/rag-retrieval-augmented-generation">RAG (Retrieval Augmented Generation)</a></li><li><a href="/context-window-management">Context Window Management</a></li><li><a href="/embeddings-pipeline">Embeddings Pipeline</a></li></ul></details><details class="part"><summary>Serving infrastructure</summary><ul><li><a href="/streaming-responses">Streaming Responses</a></li><li><a href="/async-processing-for-long-ai-tasks">Async Processing for Long AI Tasks</a></li><li><a href="/message-queues-in-ai-systems">Message Queues in AI Systems</a></li><li><a href="/rate-limiting-in-ai">Rate Limiting in AI</a></li><li><a href="/ai-gateway">AI Gateway</a></li></ul></details><details class="part" open><summary>AI agents</summary><ul><li><a href="/ai-agents-and-agentic-systems">AI Agents and Agentic Systems</a></li><li><a href="/tool-calling">Tool Calling</a></li><li><a href="/model-context-protocol-mcp">Model Context Protocol (MCP)</a></li><li><a href="/agent-skills" aria-current=page>Agent Skills</a></li><li><a href="/structured-output">Structured Output</a></li><li><a href="/memory-for-ai-agents">Memory for AI Agents</a></li><li><a href="/multi-agent-systems">Multi-Agent Systems</a></li></ul></details><details class="part"><summary>Multimodal and voice</summary><ul><li><a href="/multimodal-systems">Multimodal Systems</a></li></ul></details><details class="part"><summary>Safety and privacy</summary><ul><li><a href="/guardrails-and-safety">Guardrails and Safety</a></li><li><a href="/data-privacy-and-compliance">Data Privacy and Compliance</a></li></ul></details><details class="part"><summary>Quality</summary><ul><li><a href="/observability-in-ai-systems">Observability in AI Systems</a></li><li><a href="/evaluation-pipeline">Evaluation Pipeline</a></li><li><a href="/prompt-management">Prompt Management</a></li></ul></details><details class="part"><summary>Cost and performance</summary><ul><li><a href="/cost-optimization">Cost Optimization</a></li><li><a href="/multi-tenancy">Multi-Tenancy</a></li><li><a href="/fine-tuning-infrastructure">Fine-Tuning Infrastructure</a></li><li><a href="/inference-optimization">Inference Optimization</a></li><li><a href="/fault-tolerance">Fault Tolerance</a></li></ul></details><details class="part"><summary>Interview playbook</summary><ul><li><a href="/how-to-solve-any-ai-system-design-problem">How to Solve Any AI System Design Problem</a></li><li><a href="/real-world-ai-system-case-studies">Real-World AI System Case Studies</a></li><li><a href="/ai-system-design-interview-questions">AI System Design Interview Questions</a></li><li><a href="/quick-summary">Quick Summary</a></li><li><a href="/ai-system-design-key-concepts-glossary">AI System Design Key Concepts Glossary</a></li><li><a href="/ai-system-design-faqs">AI System Design FAQs</a></li></ul></details></nav></aside>
+  <main id="main" class="main">
+    <article class="doc"><p class="crumb"><a href="/#parts">AI agents</a><span>Chapter 33 of 53</span></p><h1>Agent Skills</h1><p>MCP gives the agent reach. But reach is not enough. The agent also needs to know <strong>our way</strong> of doing things - our steps, our format, our checklists. Stuffing all of these into the system prompt fills the context window fast.</p>
+<p>So, here comes <a href="https://outcomeschool.com/blog/what-are-agent-skills" target="_blank" rel="noopener"><strong>Agent Skills</strong></a> to the rescue.</p>
+<p><strong>An Agent Skill is a folder of instructions, and optionally scripts and reference files, that an AI agent loads by itself only when the task actually needs it.</strong></p>
+<p>Agent Skills were introduced by Anthropic in October 2025, and the format is open. Consider a new employee joining our team. We do not retrain them from zero. We hand them our team handbook with separate chapters - one for filing an expense, one for releasing software, one for writing a report. They open one chapter only when they face that job. A Skill is exactly one such chapter.</p>
+<p>Inside the folder, there is one required file called <code>SKILL.md</code> with a <code>name</code>, a <code>description</code>, and the instructions. The magic is <strong>progressive disclosure</strong>, which means revealing information in stages, only as much as is needed right now:</p>
+<div class="hl"><pre><span></span><code>   Level 1  -&gt;  name + description only          (always loaded, tiny)
+   Level 2  -&gt;  the full SKILL.md instructions   (loaded when it matches)
+   Level 3  -&gt;  extra files in the folder        (loaded only if needed)
+</code></pre></div>
+
+<p>Level 1 costs only about a hundred tokens for each Skill. Level 2 is normally kept under five thousand tokens, and we pay that only for the one Skill we are actually using. So, fifty Skills at Level 1 cost about the same as the body of one single Skill. The agent behaves as if it knows fifty procedures in depth, while its context stays almost empty.</p>
+<p>Let me tabulate the differences between Agent Skills and MCP for your better understanding.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Agent Skills</th>
+<th>MCP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What it gives</td>
+<td>Know-how, our steps and our format</td>
+<td>Reach, a connection to outside systems</td>
+</tr>
+<tr>
+<td>What it is made of</td>
+<td>A folder of instructions, and sometimes scripts</td>
+<td>A running program that offers tools and data</td>
+</tr>
+<tr>
+<td>Question it answers</td>
+<td>How should this be done?</td>
+<td>What can the agent reach?</td>
+</tr>
+<tr>
+<td>Needs a server running</td>
+<td>No</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Procedures, formats, style, checklists</td>
+<td>Databases, apps, live data, actions</td>
+</tr>
+</tbody>
+</table></div>
+<p>In real work, we use both together. MCP connects the agent to our issue tracker, and a Skill tells it how our team writes an issue. There is also a third piece built almost exactly like a Skill: <a href="https://outcomeschool.com/blog/what-is-okf-open-knowledge-format" target="_blank" rel="noopener">OKF (Open Knowledge Format)</a>, which writes down the knowledge about our data as a folder of plain markdown files, so any agent knows what our tables actually mean.</p><div class="endrow"><a class="gh" href="https://github.com/amitshekhariitbhu/ai-system-design#agent-skills" target="_blank" rel="noopener">View on GitHub</a></div><nav class="pager"><a class="prev" href="/model-context-protocol-mcp"><small>Previous</small>Model Context Protocol (MCP)</a><a class="next" href="/structured-output"><small>Next</small>Structured Output</a></nav></article>
+    
+  </main>
+</div>
+<footer class="foot">
+  <div>
+    <p><b>AI System Design</b> is written and maintained by Amit Shekhar, founder of <a href="https://outcomeschool.com" target="_blank" rel="noopener">Outcome School</a>. This site is an unofficial web edition of the <a href="https://github.com/amitshekhariitbhu/ai-system-design" target="_blank" rel="noopener">open-source guide on GitHub</a>, published under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a>. Copyright © 2026 Outcome School.</p>
+    <p>More: <a href="https://outcomeschool.com/blog" target="_blank" rel="noopener">Outcome School blog</a> · <a href="https://github.com/amitshekhariitbhu/ai-engineering-interview-questions" target="_blank" rel="noopener">AI Engineering Interview Questions</a> · <a href="https://github.com/amitshekhariitbhu/ai-engineering-course" target="_blank" rel="noopener">AI Engineering Course</a></p>
+  </div>
+</footer>
+<div class="search" hidden role="dialog" aria-modal="true" aria-label="Search">
+  <div class="sbox">
+    <input id="q" type="search" placeholder="Search chapters and topics, e.g. KV cache" autocomplete="off">
+    <ul id="results" role="listbox"></ul>
+    <p class="shint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
+  </div>
+</div>
+<div class="scrim" hidden></div>
+<script src="/assets/search.js" defer></script>
+<script src="/assets/app.js" defer></script>
+
+</body>
+</html>

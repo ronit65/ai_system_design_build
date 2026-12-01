@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Multi-Agent Systems · AI System Design</title>
+<meta name="description" content="Sometimes a single agent is not enough. The task is too big, the system prompt grows too long, or the tool count becomes hard to manage. Then we move to a ">
+<meta property="og:title" content="Multi-Agent Systems · AI System Design">
+<meta property="og:description" content="Sometimes a single agent is not enough. The task is too big, the system prompt grows too long, or the tool count becomes hard to manage. Then we move to a ">
+<meta property="og:type" content="article">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/hl.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapters" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>AI System Design</a>
+  <button class="search-btn" aria-label="Search the guide"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search the guide</span><kbd>/</kbd></button>
+  <a class="ghlink" href="https://github.com/amitshekhariitbhu/ai-system-design" target="_blank" rel="noopener" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a>
+  <button class="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36A5.5 5.5 0 0 1 13.36 3.1 9 9 0 0 0 12 3z"/></svg></button>
+</header>
+<div class="shell">
+  <aside id="side" class="side"><nav aria-label="Chapters"><details class="part"><summary>Getting started</summary><ul><li><a href="/about-this-ai-system-design-guide">About This AI System Design Guide</a></li><li><a href="/what-is-ai-system-design">What is AI System Design?</a></li><li><a href="/who-is-this-ai-system-design-guide-for">Who is This AI System Design Guide For?</a></li><li><a href="/what-will-we-learn-in-this-ai-system-design-guide">What Will We Learn in This AI System Design Guide?</a></li><li><a href="/how-to-use-this-ai-system-design-guide">How to Use This AI System Design Guide</a></li><li><a href="/ai-system-design-learning-path">AI System Design Learning Path</a></li><li><a href="/why-study-ai-system-design">Why study AI System Design?</a></li><li><a href="/how-is-ai-system-design-different-from-regular-system-design">How is AI System Design different from regular System Design?</a></li><li><a href="/llm-recap">LLM Recap</a></li><li><a href="/the-big-picture">The Big Picture</a></li></ul></details><details class="part"><summary>Inference foundations</summary><ul><li><a href="/inference-server">Inference Server</a></li><li><a href="/ai-hardware-gpu-tpu-and-lpu">AI Hardware: GPU, TPU, and LPU</a></li><li><a href="/tokens-latency-and-throughput">Tokens, Latency, and Throughput</a></li><li><a href="/prefill-and-decode-the-two-phases-of-llm-inference">Prefill and Decode: The Two Phases of LLM Inference</a></li></ul></details><details class="part"><summary>Scaling</summary><ul><li><a href="/scaling-ai-systems">Scaling AI Systems</a></li><li><a href="/auto-scaling-for-ai">Auto Scaling for AI</a></li><li><a href="/back-of-the-envelope-estimation-for-ai">Back-of-the-envelope Estimation for AI</a></li><li><a href="/load-balancing-for-llm-servers">Load Balancing for LLM Servers</a></li></ul></details><details class="part"><summary>Caching and routing</summary><ul><li><a href="/caching-in-ai">Caching in AI</a></li><li><a href="/llm-routing-model-routing">LLM Routing (Model Routing)</a></li></ul></details><details class="part"><summary>Retrieval and RAG</summary><ul><li><a href="/vector-database">Vector Database</a></li><li><a href="/rag-retrieval-augmented-generation">RAG (Retrieval Augmented Generation)</a></li><li><a href="/context-window-management">Context Window Management</a></li><li><a href="/embeddings-pipeline">Embeddings Pipeline</a></li></ul></details><details class="part"><summary>Serving infrastructure</summary><ul><li><a href="/streaming-responses">Streaming Responses</a></li><li><a href="/async-processing-for-long-ai-tasks">Async Processing for Long AI Tasks</a></li><li><a href="/message-queues-in-ai-systems">Message Queues in AI Systems</a></li><li><a href="/rate-limiting-in-ai">Rate Limiting in AI</a></li><li><a href="/ai-gateway">AI Gateway</a></li></ul></details><details class="part" open><summary>AI agents</summary><ul><li><a href="/ai-agents-and-agentic-systems">AI Agents and Agentic Systems</a></li><li><a href="/tool-calling">Tool Calling</a></li><li><a href="/model-context-protocol-mcp">Model Context Protocol (MCP)</a></li><li><a href="/agent-skills">Agent Skills</a></li><li><a href="/structured-output">Structured Output</a></li><li><a href="/memory-for-ai-agents">Memory for AI Agents</a></li><li><a href="/multi-agent-systems" aria-current=page>Multi-Agent Systems</a></li></ul></details><details class="part"><summary>Multimodal and voice</summary><ul><li><a href="/multimodal-systems">Multimodal Systems</a></li></ul></details><details class="part"><summary>Safety and privacy</summary><ul><li><a href="/guardrails-and-safety">Guardrails and Safety</a></li><li><a href="/data-privacy-and-compliance">Data Privacy and Compliance</a></li></ul></details><details class="part"><summary>Quality</summary><ul><li><a href="/observability-in-ai-systems">Observability in AI Systems</a></li><li><a href="/evaluation-pipeline">Evaluation Pipeline</a></li><li><a href="/prompt-management">Prompt Management</a></li></ul></details><details class="part"><summary>Cost and performance</summary><ul><li><a href="/cost-optimization">Cost Optimization</a></li><li><a href="/multi-tenancy">Multi-Tenancy</a></li><li><a href="/fine-tuning-infrastructure">Fine-Tuning Infrastructure</a></li><li><a href="/inference-optimization">Inference Optimization</a></li><li><a href="/fault-tolerance">Fault Tolerance</a></li></ul></details><details class="part"><summary>Interview playbook</summary><ul><li><a href="/how-to-solve-any-ai-system-design-problem">How to Solve Any AI System Design Problem</a></li><li><a href="/real-world-ai-system-case-studies">Real-World AI System Case Studies</a></li><li><a href="/ai-system-design-interview-questions">AI System Design Interview Questions</a></li><li><a href="/quick-summary">Quick Summary</a></li><li><a href="/ai-system-design-key-concepts-glossary">AI System Design Key Concepts Glossary</a></li><li><a href="/ai-system-design-faqs">AI System Design FAQs</a></li></ul></details></nav></aside>
+  <main id="main" class="main">
+    <article class="doc"><p class="crumb"><a href="/#parts">AI agents</a><span>Chapter 36 of 53</span></p><h1>Multi-Agent Systems</h1><p>Sometimes a single agent is not enough. The task is too big, the system prompt grows too long, or the tool count becomes hard to manage. Then we move to a <strong><a href="https://outcomeschool.com/blog/multi-agent-systems" target="_blank" rel="noopener">Multi-Agent System</a></strong> - a group of LLM-driven agents, each with its own role, that work together on a shared task.</p>
+<p>In simple words:</p>
+<p><strong>Multi-Agent System = Specialized Agents + A Way to Communicate + A Way to Coordinate.</strong></p>
+<p>Think of a Multi-Agent System like a movie production crew. The director decides what to shoot. The cinematographer handles the camera. The actors perform. The editor puts it all together. No one person does everything. Each specialist owns their piece. The movie that comes out is something no single person could have made alone.</p>
+<p>A single agent is a solo chef. A multi-agent system is the full restaurant - kitchen, dining room, host, and all.</p>
+<h3 id="the-three-pillars">The Three Pillars</h3>
+<p>Every multi-agent system rests on three pillars. Remove any one, and it falls apart.</p>
+<p><strong>Pillar 1: Specialization.</strong> Each agent has a focused role. One agent is the researcher. Another is the writer. Another is the reviewer. This keeps each agent's system prompt small. The tool set stays relevant. The behavior stays reliable.</p>
+<p><strong>Pillar 2: Communication.</strong> Agents must be able to share information. We do this through messages, shared memory, or structured handoffs. Without communication, the agents cannot build on each other's work. We have a detailed blog on <a href="https://outcomeschool.com/blog/how-ai-agents-communicate" target="_blank" rel="noopener">how AI Agents communicate</a> that explains the message format and the protocols.</p>
+<p><strong>Pillar 3: Coordination.</strong> Someone has to decide who goes next. Someone has to decide when the task is done. This can be a dedicated orchestrator agent, a fixed workflow, or a set of routing rules.</p>
+<h3 id="common-agent-roles">Common Agent Roles</h3>
+<p>Most multi-agent systems reuse a small set of roles:</p>
+<ul>
+<li><strong>Orchestrator:</strong> Receives the user request, breaks it into subtasks, delegates them, and combines the results.</li>
+<li><strong>Worker:</strong> A specialist agent that does one kind of task well (researcher, writer, coder, data analyst).</li>
+<li><strong>Router:</strong> Looks at a request and decides which worker should handle it.</li>
+<li><strong>Planner:</strong> Produces a step-by-step plan that the workers then execute.</li>
+<li><strong>Critic or Reviewer:</strong> Checks another agent's output for quality, safety, or correctness.</li>
+<li><strong>Tool Specialist:</strong> Owns the prompting strategy and schema knowledge for a specific tool or data source (for example, a "database agent" that knows the schema deeply and writes good SQL).</li>
+</ul>
+<h3 id="a-concrete-example-customer-support">A Concrete Example: Customer Support</h3>
+<p>Suppose we want a system that handles customer support emails. We can split the work across four agents:</p>
+<ul>
+<li>The <strong>Orchestrator</strong> receives a customer email like "I want a refund for my last order, it arrived damaged".</li>
+<li>It hands off the lookup to a <strong>Researcher Worker</strong> that pulls the order details, the return policy, and the customer's account history.</li>
+<li>It hands the gathered notes to a <strong>Writer Worker</strong> that drafts a personalized reply.</li>
+<li>It hands the draft to a <strong>Critic</strong> that checks for tone, accuracy, and policy compliance, and sends it back for revisions if needed.</li>
+<li>Once the Critic approves, the Orchestrator sends the final reply to the customer.</li>
+</ul>
+<div class="hl"><pre><span></span><code>Customer Email
+    |
+    v
+Orchestrator
+    |
+    v
+Researcher --&gt; notes
+    |
+    v
+Writer --&gt; draft
+    |
+    v
+Critic --&gt; approve or revise
+    |
+    v
+Final Reply
+</code></pre></div>
+
+<p>Four agents, each with one job. The Researcher does not know about writing replies. The Writer does not know about looking up customer data. The Critic does not know about drafting from scratch. Each agent has a small, focused system prompt. A single agent trying to juggle all four jobs would be less reliable.</p>
+<h3 id="coordination-patterns">Coordination Patterns</h3>
+<p>There are five common patterns for how agents run.</p>
+<div class="hl"><pre><span></span><code>Sequential:    A -&gt; B -&gt; C -&gt; D
+
+Parallel:      Request
+                 |
+             +---+---+
+             |   |   |
+             A   B   C
+             |   |   |
+             +---+---+
+                 |
+              Merge -&gt; Response
+
+Router:        Request -&gt; Router -&gt; (A or B or C)
+
+Hierarchical:       Orchestrator
+                    /     |     \
+                   A      B      C
+
+Graph:          A &lt;--&gt; B
+                ^      ^
+                v      v
+                C &lt;--&gt; D
+                (any agent can call any other)
+</code></pre></div>
+
+<ul>
+<li><strong>Sequential:</strong> Agents run one after another. Each agent builds on the previous one's output. Simple. Easy to debug. Slow if the steps could run in parallel.</li>
+<li><strong>Parallel:</strong> Multiple agents work at the same time on independent subtasks. Results are merged at the end. Fast - but only when the subtasks are truly independent.</li>
+<li><strong>Router:</strong> A router agent picks which worker handles each request. Good when requests fall into a few distinct categories.</li>
+<li><strong>Hierarchical:</strong> An orchestrator delegates to workers, who can themselves delegate to sub-workers. Looks very much like how a real company org chart works.</li>
+<li><strong>Graph or Network:</strong> Any agent can call any other based on the task at hand. Maximum flexibility - but harder to debug.</li>
+</ul>
+<p>These patterns range from fixed workflows on one end (Sequential, Parallel) to fully dynamic agent-driven control on the other (Graph). Most systems sit somewhere in the middle.</p>
+<h3 id="ai-subagents">AI SubAgents</h3>
+<p>The most common form of the hierarchical pattern in real products is the SubAgent.</p>
+<p><strong>An <a href="https://outcomeschool.com/blog/ai-subagents" target="_blank" rel="noopener">AI SubAgent</a> is a smaller, specialized agent that works under a main agent to handle a specific part of a larger task.</strong></p>
+<p>In simple words, the main agent is like a manager, and the SubAgents are like team members. Let's say a main agent helps us plan a trip. It can call one SubAgent to find flights, another to find hotels, another to build the itinerary, and another to check the weather. Each one is focused on one job and does that job very well.</p>
+<p>We need SubAgents for four reasons:</p>
+<ul>
+<li><strong>Context overload:</strong> A single agent handling every step fills its context window quickly and starts forgetting earlier steps. Each SubAgent works in its own fresh context and returns only a short result.</li>
+<li><strong>Focus:</strong> A SubAgent with only a few tools makes better decisions than one agent with many tools.</li>
+<li><strong>Reusability:</strong> A "web search SubAgent" can be reused by a research agent, a news agent, and a shopping agent.</li>
+<li><strong>Parallel work:</strong> While one SubAgent finds flights, another checks hotels.</li>
+</ul>
+<p>The flow is simple. The main agent breaks the task into pieces, sends each piece to the matching SubAgent, each SubAgent runs its own loop with its own tools and budget, and the main agent combines the results into the final answer.</p>
+<p><strong>Note:</strong> A SubAgent can call another SubAgent, which gives us a tree-like structure. This is very powerful but must be used carefully to avoid deep, costly chains.</p>
+<h3 id="trade-offs">Trade-offs</h3>
+<p>Multi-agent systems are more powerful for complex tasks, but they cost more in latency, tokens, and debugging effort. Common mistakes include agents talking too much without making progress, error propagation across agents, and runaway critic loops that never converge.</p>
+<p>Let me tabulate the differences between a Single Agent and a Multi-Agent System for your better understanding so that you can decide which one to use based on your use case.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Single Agent</th>
+<th>Multi-Agent System</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Complexity</td>
+<td>Low</td>
+<td>High</td>
+</tr>
+<tr>
+<td>System prompt</td>
+<td>One, can get long</td>
+<td>Many, each focused</td>
+</tr>
+<tr>
+<td>Tool count per agent</td>
+<td>All tools on one</td>
+<td>Split across agents</td>
+</tr>
+<tr>
+<td>Parallelism</td>
+<td>Limited (parallel tool calls within one turn)</td>
+<td>Natural for independent agent work</td>
+</tr>
+<tr>
+<td>Debugging</td>
+<td>Easier (one loop)</td>
+<td>Harder (many loops, handoffs)</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>Lower for simple tasks</td>
+<td>Higher with handoffs, lower with parallelism</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Lower</td>
+<td>Higher</td>
+</tr>
+<tr>
+<td>Quality on complex tasks</td>
+<td>Can degrade as tools grow</td>
+<td>Scales better with specialization</td>
+</tr>
+<tr>
+<td>Failure modes</td>
+<td>Fails as a unit</td>
+<td>Partial failure or cascading errors</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Short, focused tasks</td>
+<td>Complex, multi-skill tasks</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rule of thumb is simple: <strong>start with a single agent. Move to multi-agent only when the single agent clearly cannot do the job. When we do, add the smallest number of agents that solves the problem.</strong></p>
+<p>Frameworks like LangGraph and AutoGen handle much of the wiring, so we do not have to build the orchestration layer from scratch.</p>
+<h3 id="a2a-agent2agent-protocol">A2A (Agent2Agent Protocol)</h3>
+<p>Now, let's see what happens when agents cross organizational boundaries. When all our agents live in the same codebase and use the same framework, communication is easy. But what if our agents are built by different teams, in different frameworks, by different vendors? How do they talk to each other?</p>
+<p>So, here comes <strong>A2A (Agent2Agent Protocol)</strong> to the rescue. A2A is an open standard introduced by Google in 2025 (now under the Linux Foundation) for cross-vendor agent communication. More than 50 companies (Atlassian, Cohere, Salesforce, SAP, Workday, etc.) support it.</p>
+<p>Simply put, <strong>A2A is a standard way for one agent to talk to another agent, even if they are built by different teams or vendors.</strong></p>
+<p>A2A treats other agents as <strong>black-box agents</strong>: each agent exposes what it can do, but does not reveal its internal logic, prompts, or tools. This is like calling a REST API for a service we did not write - we just know what the service does and how to talk to it.</p>
+<h3 id="how-a2a-works">How A2A works</h3>
+<p>Each A2A agent publishes an <strong>Agent Card</strong>, which is a small JSON document describing:</p>
+<ul>
+<li>The agent's name and description</li>
+<li>The skills it offers (with input and output schemas)</li>
+<li>The endpoint to connect to</li>
+<li>The authentication and streaming modes it supports</li>
+</ul>
+<p>Other agents discover the Agent Card, decide if this agent is the right one for the task, and then send a request using <strong>JSON-RPC over HTTP</strong> (a simple way to call a function on another machine by sending a small JSON message that names the function and its arguments).</p>
+<p>A2A supports three interaction modes:</p>
+<ul>
+<li><strong>Synchronous request and response:</strong> For quick tasks.</li>
+<li><strong>Streaming (SSE):</strong> For long-running tasks where partial results stream back.</li>
+<li><strong>Asynchronous push notifications:</strong> For tasks that take minutes or hours and call us back when done.</li>
+</ul>
+<h3 id="how-mcp-and-a2a-fit-together">How MCP and A2A fit together</h3>
+<p>This is the question that comes up most often, so let's address it.</p>
+<ul>
+<li><strong>MCP</strong> is for connecting an agent to <strong>tools and data sources</strong> (databases, APIs, file systems).</li>
+<li><strong>A2A</strong> is for connecting an agent to <strong>other agents</strong> as peers.</li>
+</ul>
+<p>Both are open standards. They are complementary, not competing.</p>
+<p>A modern AI System Design often uses both: MCP for the tools layer, A2A for the multi-agent layer.</p>
+<div class="hl"><pre><span></span><code>+---------+    A2A    +---------+    A2A    +---------+
+| Agent A | &lt;-------&gt; | Agent B | &lt;-------&gt; | Agent C |
++---------+           +---------+           +---------+
+     |                     |                     |
+     | MCP                 | MCP                 | MCP
+     v                     v                     v
++---------+           +---------+           +---------+
+| Tools/  |           | Tools/  |           | Tools/  |
+| Data    |           | Data    |           | Data    |
++---------+           +---------+           +---------+
+</code></pre></div>
+
+<p>Each agent uses MCP to talk to its own tools. The agents use A2A to talk to each other.</p>
+<p>For most internal multi-agent systems (where all agents are in the same codebase), we do not need A2A. We need it when agents cross organizational or framework boundaries.</p><div class="endrow"><a class="gh" href="https://github.com/amitshekhariitbhu/ai-system-design#multi-agent-systems" target="_blank" rel="noopener">View on GitHub</a></div><nav class="pager"><a class="prev" href="/memory-for-ai-agents"><small>Previous</small>Memory for AI Agents</a><a class="next" href="/multimodal-systems"><small>Next</small>Multimodal Systems</a></nav></article>
+    <nav class="otp" aria-label="On this page"><p>On this page</p><ul><li><a href="#the-three-pillars">The Three Pillars</a></li><li><a href="#common-agent-roles">Common Agent Roles</a></li><li><a href="#a-concrete-example-customer-support">A Concrete Example: Customer Support</a></li><li><a href="#coordination-patterns">Coordination Patterns</a></li><li><a href="#ai-subagents">AI SubAgents</a></li><li><a href="#trade-offs">Trade-offs</a></li><li><a href="#a2a-agent2agent-protocol">A2A (Agent2Agent Protocol)</a></li><li><a href="#how-a2a-works">How A2A works</a></li><li><a href="#how-mcp-and-a2a-fit-together">How MCP and A2A fit together</a></li></ul></nav>
+  </main>
+</div>
+<footer class="foot">
+  <div>
+    <p><b>AI System Design</b> is written and maintained by Amit Shekhar, founder of <a href="https://outcomeschool.com" target="_blank" rel="noopener">Outcome School</a>. This site is an unofficial web edition of the <a href="https://github.com/amitshekhariitbhu/ai-system-design" target="_blank" rel="noopener">open-source guide on GitHub</a>, published under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a>. Copyright © 2026 Outcome School.</p>
+    <p>More: <a href="https://outcomeschool.com/blog" target="_blank" rel="noopener">Outcome School blog</a> · <a href="https://github.com/amitshekhariitbhu/ai-engineering-interview-questions" target="_blank" rel="noopener">AI Engineering Interview Questions</a> · <a href="https://github.com/amitshekhariitbhu/ai-engineering-course" target="_blank" rel="noopener">AI Engineering Course</a></p>
+  </div>
+</footer>
+<div class="search" hidden role="dialog" aria-modal="true" aria-label="Search">
+  <div class="sbox">
+    <input id="q" type="search" placeholder="Search chapters and topics, e.g. KV cache" autocomplete="off">
+    <ul id="results" role="listbox"></ul>
+    <p class="shint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
+  </div>
+</div>
+<div class="scrim" hidden></div>
+<script src="/assets/search.js" defer></script>
+<script src="/assets/app.js" defer></script>
+
+</body>
+</html>

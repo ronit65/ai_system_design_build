@@ -1,0 +1,52 @@
+<section class="hero">
+  <div class="hero-in">
+    <div class="hero-text">
+      <h1>AI System Design</h1>
+      <p class="lede">A complete guide to designing systems built on LLMs, from inference servers, GPUs and the KV cache to RAG, AI agents, MCP, guardrails, evaluation and a step-by-step interview framework. Explained in simple words.</p>
+      <div class="cta">
+        <a class="btn primary" href="/{{first}}">Start reading</a>
+        <a class="btn" href="/how-to-solve-any-ai-system-design-problem">Jump to the interview framework</a>
+      </div>
+    </div>
+    <dl class="stats">
+      <div><dt>Chapters</dt><dd>{{chapters}}</dd></div>
+      <div><dt>Topics</dt><dd>{{sections}}</dd></div>
+      <div><dt>Case studies</dt><dd>3</dd></div>
+      <div><dt>Interview steps</dt><dd>8</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="band route-band" id="path">
+  <div class="wrap">
+    <h2>The learning path, from GPU to interview</h2>
+    <p class="sub">Each stop builds on the one before it. Follow the line in order, or jump to the stop you need.</p>
+    <ol class="route">{{route}}</ol>
+  </div>
+</section>
+
+<section class="band who">
+  <div class="wrap two">
+    <div>
+      <h2>An AI system is a regular system with an LLM in the middle</h2>
+      <p>The load balancer, cache, database and queue are all still there. The LLM brings new constraints: it is slow, expensive, non-deterministic and streams its output. This guide shows how to design everything else around those constraints.</p>
+      <pre class="mini">Client -&gt; Backend Server -&gt; Inference Server (GPU) -&gt; LLM</pre>
+      <p><a href="/the-big-picture">Read the big picture</a></p>
+    </div>
+    <div>
+      <h3>Written for anyone who wants to become</h3>
+      <ul class="roles">
+        <li>AI Engineer</li><li>Gen AI Engineer</li><li>LLM Engineer</li><li>Agentic AI Engineer</li><li>AI Agent Engineer</li>
+        <li>Forward Deployed Engineer</li><li>AI Solutions Architect</li><li>AI Platform Engineer</li><li>Applied AI Engineer</li>
+        <li>Machine Learning Engineer</li><li>MLOps Engineer</li><li>LLMOps Engineer</li><li>Backend Engineer building AI products</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="parts">
+  <div class="wrap">
+    <h2>Every chapter</h2>
+    <div class="pgrid">{{parts}}</div>
+  </div>
+</section>

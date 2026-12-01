@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Multimodal Systems · AI System Design</title>
+<meta name="description" content="So far, we have talked about text-only models. But modern AI systems work with images, audio, and video too. These are called multimodal systems. In simple">
+<meta property="og:title" content="Multimodal Systems · AI System Design">
+<meta property="og:description" content="So far, we have talked about text-only models. But modern AI systems work with images, audio, and video too. These are called multimodal systems. In simple">
+<meta property="og:type" content="article">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/hl.css">
+</head>
+<body class="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <button class="menu" aria-label="Open chapters" aria-expanded="false" aria-controls="side"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="brand" href="/"><span class="mark" aria-hidden="true"></span>AI System Design</a>
+  <button class="search-btn" aria-label="Search the guide"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search the guide</span><kbd>/</kbd></button>
+  <a class="ghlink" href="https://github.com/amitshekhariitbhu/ai-system-design" target="_blank" rel="noopener" aria-label="Source on GitHub"><svg viewBox="0 0 16 16" width="20" height="20"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8"/></svg></a>
+  <button class="theme" aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36A5.5 5.5 0 0 1 13.36 3.1 9 9 0 0 0 12 3z"/></svg></button>
+</header>
+<div class="shell">
+  <aside id="side" class="side"><nav aria-label="Chapters"><details class="part"><summary>Getting started</summary><ul><li><a href="/about-this-ai-system-design-guide">About This AI System Design Guide</a></li><li><a href="/what-is-ai-system-design">What is AI System Design?</a></li><li><a href="/who-is-this-ai-system-design-guide-for">Who is This AI System Design Guide For?</a></li><li><a href="/what-will-we-learn-in-this-ai-system-design-guide">What Will We Learn in This AI System Design Guide?</a></li><li><a href="/how-to-use-this-ai-system-design-guide">How to Use This AI System Design Guide</a></li><li><a href="/ai-system-design-learning-path">AI System Design Learning Path</a></li><li><a href="/why-study-ai-system-design">Why study AI System Design?</a></li><li><a href="/how-is-ai-system-design-different-from-regular-system-design">How is AI System Design different from regular System Design?</a></li><li><a href="/llm-recap">LLM Recap</a></li><li><a href="/the-big-picture">The Big Picture</a></li></ul></details><details class="part"><summary>Inference foundations</summary><ul><li><a href="/inference-server">Inference Server</a></li><li><a href="/ai-hardware-gpu-tpu-and-lpu">AI Hardware: GPU, TPU, and LPU</a></li><li><a href="/tokens-latency-and-throughput">Tokens, Latency, and Throughput</a></li><li><a href="/prefill-and-decode-the-two-phases-of-llm-inference">Prefill and Decode: The Two Phases of LLM Inference</a></li></ul></details><details class="part"><summary>Scaling</summary><ul><li><a href="/scaling-ai-systems">Scaling AI Systems</a></li><li><a href="/auto-scaling-for-ai">Auto Scaling for AI</a></li><li><a href="/back-of-the-envelope-estimation-for-ai">Back-of-the-envelope Estimation for AI</a></li><li><a href="/load-balancing-for-llm-servers">Load Balancing for LLM Servers</a></li></ul></details><details class="part"><summary>Caching and routing</summary><ul><li><a href="/caching-in-ai">Caching in AI</a></li><li><a href="/llm-routing-model-routing">LLM Routing (Model Routing)</a></li></ul></details><details class="part"><summary>Retrieval and RAG</summary><ul><li><a href="/vector-database">Vector Database</a></li><li><a href="/rag-retrieval-augmented-generation">RAG (Retrieval Augmented Generation)</a></li><li><a href="/context-window-management">Context Window Management</a></li><li><a href="/embeddings-pipeline">Embeddings Pipeline</a></li></ul></details><details class="part"><summary>Serving infrastructure</summary><ul><li><a href="/streaming-responses">Streaming Responses</a></li><li><a href="/async-processing-for-long-ai-tasks">Async Processing for Long AI Tasks</a></li><li><a href="/message-queues-in-ai-systems">Message Queues in AI Systems</a></li><li><a href="/rate-limiting-in-ai">Rate Limiting in AI</a></li><li><a href="/ai-gateway">AI Gateway</a></li></ul></details><details class="part"><summary>AI agents</summary><ul><li><a href="/ai-agents-and-agentic-systems">AI Agents and Agentic Systems</a></li><li><a href="/tool-calling">Tool Calling</a></li><li><a href="/model-context-protocol-mcp">Model Context Protocol (MCP)</a></li><li><a href="/agent-skills">Agent Skills</a></li><li><a href="/structured-output">Structured Output</a></li><li><a href="/memory-for-ai-agents">Memory for AI Agents</a></li><li><a href="/multi-agent-systems">Multi-Agent Systems</a></li></ul></details><details class="part" open><summary>Multimodal and voice</summary><ul><li><a href="/multimodal-systems" aria-current=page>Multimodal Systems</a></li></ul></details><details class="part"><summary>Safety and privacy</summary><ul><li><a href="/guardrails-and-safety">Guardrails and Safety</a></li><li><a href="/data-privacy-and-compliance">Data Privacy and Compliance</a></li></ul></details><details class="part"><summary>Quality</summary><ul><li><a href="/observability-in-ai-systems">Observability in AI Systems</a></li><li><a href="/evaluation-pipeline">Evaluation Pipeline</a></li><li><a href="/prompt-management">Prompt Management</a></li></ul></details><details class="part"><summary>Cost and performance</summary><ul><li><a href="/cost-optimization">Cost Optimization</a></li><li><a href="/multi-tenancy">Multi-Tenancy</a></li><li><a href="/fine-tuning-infrastructure">Fine-Tuning Infrastructure</a></li><li><a href="/inference-optimization">Inference Optimization</a></li><li><a href="/fault-tolerance">Fault Tolerance</a></li></ul></details><details class="part"><summary>Interview playbook</summary><ul><li><a href="/how-to-solve-any-ai-system-design-problem">How to Solve Any AI System Design Problem</a></li><li><a href="/real-world-ai-system-case-studies">Real-World AI System Case Studies</a></li><li><a href="/ai-system-design-interview-questions">AI System Design Interview Questions</a></li><li><a href="/quick-summary">Quick Summary</a></li><li><a href="/ai-system-design-key-concepts-glossary">AI System Design Key Concepts Glossary</a></li><li><a href="/ai-system-design-faqs">AI System Design FAQs</a></li></ul></details></nav></aside>
+  <main id="main" class="main">
+    <article class="doc"><p class="crumb"><a href="/#parts">Multimodal and voice</a><span>Chapter 37 of 53</span></p><h1>Multimodal Systems</h1><p>So far, we have talked about text-only models. But modern AI systems work with images, audio, and video too. These are called <a href="https://outcomeschool.com/blog/multimodal-ai" target="_blank" rel="noopener"><strong>multimodal</strong></a> systems. In simple words, a multimodal model can understand, and sometimes generate, more than one kind of data. Inside the model, each kind of data is converted into embeddings in a shared space, so that an image of a cat and the word "cat" land close together.</p>
+<p>Examples:</p>
+<ul>
+<li>ChatGPT can look at an image and describe it.</li>
+<li>Whisper can take audio and transcribe it.</li>
+<li>Veo and Sora can take text and generate video.</li>
+<li>GPT-5.5 can take a screenshot of a webpage and write code for it.</li>
+</ul>
+<p>In a multimodal system, the system design has a few extra concerns.</p>
+<h3 id="storage">Storage</h3>
+<p>Images, audio, and video are big. We do not store them in our regular database. We store them in <strong>blob storage</strong> (AWS S3, Cloudflare R2) and keep only the URL or ID in the database.</p>
+<h3 id="pre-processing-pipeline">Pre-processing Pipeline</h3>
+<p>Before sending media to the LLM, we usually:</p>
+<ul>
+<li>Resize images (LLMs only need a certain resolution)</li>
+<li>Convert formats (mp3 to wav for audio, mp4 to frames for video)</li>
+<li>Compress to reduce token cost (some image models charge per pixel)</li>
+</ul>
+<h3 id="token-cost">Token Cost</h3>
+<p>Images, audio, and video take many more tokens than text. A single high-resolution image can cost 1500 to 3000 tokens. A 1-minute audio clip can cost 1000 tokens. Cost tracking has to take this into account. We have a detailed blog on <a href="https://outcomeschool.com/blog/vision-language-model-vlm" target="_blank" rel="noopener">How does a Vision-Language Model (VLM) work?</a> that explains how an image is turned into tokens that the LLM can read.</p>
+<h3 id="output-modalities">Output Modalities</h3>
+<p>Some models output text only, but they accept images. Some models can output images, audio, or video. The architecture has to handle the right input and output channels for each model.</p>
+<h3 id="latency">Latency</h3>
+<p>Generating an image or video is much slower than generating text. A video can take minutes. So multimodal systems heavily use async processing and streaming.</p>
+<h3 id="voice-and-realtime-apis">Voice and Realtime APIs</h3>
+<p>Now, let's discuss voice AI. This is a special and increasingly important multimodal case. A voice AI app (like ChatGPT Voice, a phone-based support bot, or a meeting assistant) needs three things in real time:</p>
+<ul>
+<li><strong>STT (Speech-to-Text):</strong> Convert the user's voice into text.</li>
+<li><strong>LLM:</strong> Reason about the text and produce a response.</li>
+<li><strong>TTS (Text-to-Speech):</strong> Convert the response back into audio.</li>
+</ul>
+<p>In a naive setup, we run STT to completion, then LLM to completion, then TTS to completion. The user hears nothing for several seconds. This feels broken.</p>
+<p>In production, we use <strong>bidirectional streaming</strong>: STT streams text out as the user speaks, the LLM starts thinking on partial input, and TTS streams audio out as soon as the first words are ready.</p>
+<div class="hl"><pre><span></span><code>                  bidirectional streaming
+   User speaks --&gt; STT --&gt; partial text --&gt; LLM --&gt; partial text
+                                                       |
+                                                       v
+   User hears &lt;-- TTS &lt;-- partial audio &lt;----------- response
+</code></pre></div>
+
+<p>The transport is usually <strong><a href="https://outcomeschool.com/blog/voice-and-video-call" target="_blank" rel="noopener">WebRTC</a></strong> (a browser-native protocol designed for real-time audio and video), <strong>WebSocket</strong> (a long-lived two-way connection), or <strong>SIP</strong> (the standard protocol used by phone networks to set up voice calls). Plain HTTP cannot keep up.</p>
+<p>To see how these transports differ, we have a detailed blog on <a href="https://outcomeschool.com/blog/webrtc-vs-websocket-for-voice-ai" target="_blank" rel="noopener">How do WebRTC and WebSocket differ for voice AI agents?</a> that explains why a lost packet freezes the audio on a WebSocket, how WebRTC keeps the delay low with UDP, a jitter buffer, and echo cancellation, and when to use which one.</p>
+<p>We have a detailed blog on <a href="https://outcomeschool.com/blog/audio-frames-and-chunk-sizes" target="_blank" rel="noopener">What are audio frames and chunk sizes in a real-time voice pipeline?</a> that explains how the audio is cut into small frames, how to calculate their size, and how the chunk size trades delay against overhead.</p>
+<p>We also have a detailed blog on <a href="https://outcomeschool.com/blog/sample-rates-for-voice-agents" target="_blank" rel="noopener">Why do sample rates like 8 kHz, 16 kHz, and 24 kHz matter for voice agents?</a> that explains why phone audio arrives at 8 kHz, why speech recognition expects 16 kHz, why voice output often uses 24 kHz, and what goes wrong when these sample rates do not match.</p>
+<p>We have a detailed blog on <a href="https://outcomeschool.com/blog/opus-codec" target="_blank" rel="noopener">How does the Opus codec compress voice for real-time calls?</a> that explains how Opus shrinks the voice around 30 times with its SILK and CELT engines, how it saves data during silence, and how it handles lost packets.</p>
+<p>We also have a detailed blog on <a href="https://outcomeschool.com/blog/jitter-buffer" target="_blank" rel="noopener">How does a jitter buffer keep voice audio smooth over a bad network?</a> that explains how the jitter buffer holds and reorders the incoming packets, how a fixed jitter buffer differs from an adaptive one, and how late and lost packets are handled.</p>
+<p>We have a detailed blog on <a href="https://outcomeschool.com/blog/packet-loss-concealment" target="_blank" rel="noopener">How does packet loss concealment hide missing audio?</a> that explains how the receiver fills a lost packet with a believable sound, how the approaches evolved from playing silence to repeating the pitch of the voice, and how codecs like Opus and neural networks make a better guess.</p>
+<p>We also have a detailed blog on <a href="https://outcomeschool.com/blog/phone-calls-in-voice-agents" target="_blank" rel="noopener">How does a voice AI agent answer a phone call?</a> that explains how a call travels from the phone network through a telephony provider to our server, how the caller's voice arrives as a stream of small audio chunks over a WebSocket, how the agent speaks back into the call and handles interruptions, and how the call ends or gets transferred to a human.</p>
+<p>We have a detailed blog on <a href="https://outcomeschool.com/blog/sip-and-rtp" target="_blank" rel="noopener">How do SIP and RTP carry a phone call to a voice agent?</a> that explains how SIP rings the voice agent and agrees on the audio format with SDP, how RTP carries the voice in small packets with sequence numbers and timestamps, what the agent does with those packets, and how the call ends.</p>
+<p>We also have a detailed blog on <a href="https://outcomeschool.com/blog/phone-audio-and-speech-recognition" target="_blank" rel="noopener">Why does phone audio make speech recognition worse?</a> that explains how a phone call cuts off the high sounds of our voice, how the codec, lost packets, and noise damage the audio further, why a model trained on clean audio struggles with phone audio, and what we can do to make speech recognition work better on phone calls.</p>
+<p>We have a detailed blog on <a href="https://outcomeschool.com/blog/dtmf-in-voice-agents" target="_blank" rel="noopener">How does DTMF keypad input work in a voice agent?</a> that explains how every key press becomes two tones, how the tones reach the agent inside the audio or as separate events, how the agent collects the digits and passes them to the LLM, and how sensitive digits like a PIN stay away from the LLM.</p>
+<p>We also have a detailed blog on <a href="https://outcomeschool.com/blog/answering-machine-detection" target="_blank" rel="noopener">How does voicemail and answering machine detection work?</a> that explains how an outbound voice agent finds out whether a live person or a voicemail picked up, how timing rules on speech and silence catch many machines, how the beep is found, how an audio model and the transcript make the decision more accurate, and where the detection fails.</p>
+<p>We have a detailed blog on <a href="https://outcomeschool.com/blog/outbound-calling-voice-agent" target="_blank" rel="noopener">How does an outbound calling voice agent work?</a> that explains how the agent decides whom to call and when, how the call reaches a phone through a telephony provider, how it tells a human from a voicemail, how it opens and runs the conversation, and how every call ends with a saved outcome and a plan for the next try.</p>
+<p>We also have a detailed blog on <a href="https://outcomeschool.com/blog/call-transfer-with-context" target="_blank" rel="noopener">How does a voice agent transfer a call to a human with context?</a> that explains how the agent decides when a human is needed, what context it packages with an LLM-written summary, how a cold transfer differs from a warm transfer, and how the call and the context reach the human together through SIP headers and a context store.</p>
+<p>Modern providers expose <strong>Realtime APIs</strong> that bundle all three: OpenAI Realtime API, Amazon Polly Bidirectional Streaming, Deepgram Voice Agent, Inworld, Soniox, x.ai Voice. These collapse STT, LLM, and TTS into a single low-latency pipeline.</p>
+<p>Latency targets in voice AI are tight. End-to-end speech-to-speech latency under 800 ms feels conversational. Above 1.5 s feels broken. This is much tighter than text chat.</p>
+<p>The most important metric for a voice agent is <strong>Voice-to-Voice Latency</strong>, which is the time between the moment the user stops speaking and the moment the user hears the first sound of the agent's reply. Let's see where every millisecond goes in a cascaded pipeline with a target of 800 ms:</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Target</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Network: user to server (audio in)</td>
+<td>30 to 80 ms</td>
+<td>Depends on distance. Deploy in regions close to users.</td>
+</tr>
+<tr>
+<td>Turn detection wait</td>
+<td>150 to 300 ms</td>
+<td>Dynamic silence threshold with semantic model.</td>
+</tr>
+<tr>
+<td>STT final transcript</td>
+<td>50 to 150 ms</td>
+<td>Streaming STT has most words ready already.</td>
+</tr>
+<tr>
+<td>LLM time to first token</td>
+<td>150 to 300 ms</td>
+<td>Small fast model, prompt caching, short context.</td>
+</tr>
+<tr>
+<td>LLM first sentence complete</td>
+<td>100 to 200 ms</td>
+<td>Streaming tokens, first sentence is short.</td>
+</tr>
+<tr>
+<td>TTS time to first audio byte</td>
+<td>80 to 200 ms</td>
+<td>Streaming TTS.</td>
+</tr>
+<tr>
+<td>Network: server to user (audio out)</td>
+<td>30 to 80 ms</td>
+<td>Plus jitter buffer on client.</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>600 to 1,300 ms</strong></td>
+<td>Target 800 ms at p50, under 1.2 s at p95.</td>
+</tr>
+</tbody>
+</table></div>
+<p>Here, we can notice that there is no single stage that we can ignore. A few rules to remember:</p>
+<ul>
+<li><strong>Stream everything.</strong> Never wait for a full transcript, a full LLM reply, or a full TTS output.</li>
+<li><strong>Overlap stages.</strong> While TTS speaks sentence one, the LLM writes sentence two.</li>
+<li><strong>Co-locate.</strong> Keep the orchestrator, STT, LLM, and TTS in the same data center. Every network hop between them adds 10 to 50 ms.</li>
+<li><strong>Warm connections.</strong> Keep connections to STT and TTS already open before the call starts.</li>
+<li><strong>Pre-generate the greeting.</strong> The first line is always the same, so we cache its audio and play it instantly.</li>
+<li><strong>Fillers buy time.</strong> A quick "Sure, let me check" makes a 2-second tool call feel fine.</li>
+</ul>
+<p>We have a detailed blog on <a href="https://outcomeschool.com/blog/voice-agent-latency-budget" target="_blank" rel="noopener">How do you build a latency budget for a voice AI agent?</a> that explains how to pick the target, split it across every stage, measure the real numbers at p50 and p95, and cut the biggest delay first.</p>
+<p>We have a detailed blog on <a href="https://outcomeschool.com/blog/voice-to-voice-latency" target="_blank" rel="noopener">How does the voice-to-voice latency of a voice agent get measured?</a> that explains how to measure this number correctly with a two-channel recording of the call and track it at p50 and p95 over many calls.</p>
+<p>We have a detailed blog on <a href="https://outcomeschool.com/blog/time-to-first-audio" target="_blank" rel="noopener">Why does the time-to-first-audio matter more than total response time?</a> that explains why the user feels only the silence before the first sound, and how streaming hides the rest of the reply inside the listening time.</p>
+<p>We have a detailed blog on <a href="https://outcomeschool.com/blog/sentence-chunking-for-tts" target="_blank" rel="noopener">How does sentence chunking feed LLM output into TTS faster?</a> that explains how the agent cuts the streamed tokens into sentences and sends each one to the TTS while the LLM is still writing.</p>
+<p>We have a detailed blog on <a href="https://outcomeschool.com/blog/streaming-tts" target="_blank" rel="noopener">How does a TTS model start speaking before the full sentence arrives?</a> that explains how a small lookahead of a few words, and newer models that read text and speak at the same time, let the TTS start speaking early while still sounding natural.</p>
+<p>We have a detailed blog on <a href="https://outcomeschool.com/blog/speculative-generation-in-voice-agents" target="_blank" rel="noopener">How does speculative LLM generation start replying before the user finishes?</a> that explains how the agent sends the user's words to the LLM before the end of the turn is confirmed, keeps the reply hidden in a buffer, and plays it only if the final words match, so the LLM time hides inside the silence wait.</p>
+<p>We have a detailed blog on <a href="https://outcomeschool.com/blog/filler-phrases-in-voice-agents" target="_blank" rel="noopener">How do filler phrases hide latency in a voice agent?</a> that explains when the agent says a short line like "Let me check that for you" while a tool call runs, the ways to produce it, and how to keep it in the conversation history.</p>
+<p>We have a detailed blog on <a href="https://outcomeschool.com/blog/slow-tool-calls-in-voice-agents" target="_blank" rel="noopener">How does a voice agent hide the delay of a slow tool call?</a> that explains how the agent speaks a short line right away, gives progress updates during a long wait, keeps talking while the tool runs in the background, starts read-only tools early, and handles a timeout.</p>
+<p>Other voice-specific concerns:</p>
+<ul>
+<li><strong>Voice activity detection (VAD):</strong> Knowing when the user has stopped speaking so the model can start thinking. We have a detailed blog on <a href="https://outcomeschool.com/blog/what-is-turn-taking-in-a-voice-ai-agent" target="_blank" rel="noopener">turn-taking in a voice AI agent</a> that explains end-of-turn detection, semantic turn detection, and backchannels. We have a detailed blog on <a href="https://outcomeschool.com/blog/endpointing-in-voice-agents" target="_blank" rel="noopener">How does endpointing decide when the user has finished speaking?</a> that explains the silence timer, the word-based and voice-based turn detectors, and how the agent combines them to reply fast without cutting the user off. We have a detailed blog on <a href="https://outcomeschool.com/blog/silence-vs-model-based-turn-detection" target="_blank" rel="noopener">How do silence-based and model-based turn detection differ?</a> that explains why a fixed silence timeout fails, and how a turn detection model reads the words and the sound of the voice to decide when the user is done. We have a detailed blog on <a href="https://outcomeschool.com/blog/dynamic-endpointing" target="_blank" rel="noopener">How does dynamic endpointing adapt to how fast a user talks?</a> that explains how the agent learns the normal pauses of each user and turns them into a waiting time, so a fast talker gets a quick reply and a slow talker is not cut off. We have a detailed blog on <a href="https://outcomeschool.com/blog/long-pauses-in-voice-agents" target="_blank" rel="noopener">How does a voice agent handle long pauses when the user is thinking?</a> that explains how the agent uses the words, the tone of the voice, and a flexible waiting time to wait through a thinking pause, and how it checks in gently when the user stays silent for very long. We have a detailed blog on <a href="https://outcomeschool.com/blog/unfinished-input-in-voice-agents" target="_blank" rel="noopener">How does a voice agent know a phone number or email is not finished yet?</a> that explains how the agent uses the question it just asked, a check of whether the value looks complete, and a turn detection model to keep listening while the user reads out a phone number or email in small groups. We have a detailed blog on <a href="https://outcomeschool.com/blog/voice-agents-cutting-users-off" target="_blank" rel="noopener">Why does a voice agent cut people off mid-sentence?</a> that explains why a silence timer mistakes a mid-sentence pause for the end of a turn, why simply waiting longer makes the agent slow, and how semantic turn detection and barge-in handling fix it.</li>
+<li><strong>Interruption handling (barge-in):</strong> What happens when the user starts speaking before the agent is done. We must cancel the LLM and TTS streams, tell the client to drop the audio it has buffered but not yet played, and cut the agent's last turn in the history to only the words the user actually heard. Otherwise, in the next turn, the LLM thinks the user heard things they never heard. We have a detailed blog on <a href="https://outcomeschool.com/blog/what-is-barge-in-in-a-voice-ai-agent" target="_blank" rel="noopener">barge-in in a voice AI agent</a> that explains echo cancellation, false barge-ins, and how the agent detects a real interruption. We have a detailed blog on <a href="https://outcomeschool.com/blog/interruption-vs-background-noise" target="_blank" rel="noopener">How does a voice agent tell a real interruption from a cough or background noise?</a> that explains how noise suppression, voice activity detection, a minimum speech time, and a words check stop coughs and background sounds from cutting the agent off. We have a detailed blog on <a href="https://outcomeschool.com/blog/backchannels-in-voice-agents" target="_blank" rel="noopener">What are backchannels, and why should "mm-hmm" not stop the agent?</a> that explains why short sounds like "mm-hmm" and "okay" mean "go on", and how the agent uses the length, the words, the tone, and the timing of a sound to keep talking through them. We have a detailed blog on <a href="https://outcomeschool.com/blog/stopping-speech-on-interruption" target="_blank" rel="noopener">How does a voice agent stop speaking instantly when interrupted?</a> that explains how the agent clears every place where its audio waits, from the device to the server, cancels the TTS and the LLM, ignores late audio with a reply number, and saves only the part of the reply the user actually heard. We have a detailed blog on <a href="https://outcomeschool.com/blog/tts-audio-buffering" target="_blank" rel="noopener">Why does TTS audio buffering make interruptions slow?</a> that explains why audio created faster than real time piles up in buffers, and how pacing keeps only a small amount of audio on the device so the agent can stop quickly. We have a detailed blog on <a href="https://outcomeschool.com/blog/truncating-context-on-interruption" target="_blank" rel="noopener">How does a voice agent truncate its memory to only what the user actually heard?</a> that explains how the agent measures how much audio was played, turns that time into words with word timestamps, and cuts its saved reply to match. We have a detailed blog on <a href="https://outcomeschool.com/blog/false-interruption-recovery" target="_blank" rel="noopener">How does a voice agent recover from a false interruption?</a> that explains how the agent pauses instead of stopping, waits a short time to check whether the user really spoke, and then continues its reply from where it paused. We have a detailed blog on <a href="https://outcomeschool.com/blog/overlapping-speech-in-voice-agents" target="_blank" rel="noopener">How does a voice agent handle the user and agent talking at the same time?</a> that explains how the agent keeps listening while it speaks, removes its own voice with echo cancellation, decides whether the user's sound is an interruption, a backchannel, or noise, and then either keeps speaking or stops and gives the turn to the user.</li>
+<li><strong>Diarization:</strong> Knowing which speaker said what in a multi-person call.</li>
+<li><strong>Noise and accent robustness:</strong> STT quality drops fast in noisy environments and with non-standard accents. We have a detailed blog on <a href="https://outcomeschool.com/blog/accents-and-noise-in-voice-agents" target="_blank" rel="noopener">How does a voice agent handle accents and noisy environments?</a> that explains how noise suppression, voice activity detection, an STT model trained on many voices, context, and confirmation work together to keep the transcript right.</li>
+<li><strong>Language switching:</strong> Many callers speak two or more languages and switch in the middle of a call, so an agent locked to one language writes down nonsense. We have a detailed blog on <a href="https://outcomeschool.com/blog/language-switching-in-voice-agents" target="_blank" rel="noopener">How does a voice agent detect and switch the user's language mid-call?</a> that explains how the agent finds the spoken language from the audio and the text, uses a confidence score to avoid wrong switches, updates the STT, the LLM, and the TTS together, and handles mixed-language speech.</li>
+<li><strong>Emotion and tone:</strong> Once the voice becomes text, the agent loses how the caller feels, and a cheerful reply to an upset caller makes them feel unheard. We have a detailed blog on <a href="https://outcomeschool.com/blog/emotion-matching-in-voice-agents" target="_blank" rel="noopener">How does a voice agent match its tone and emotion to the user?</a> that explains how the agent detects emotion from the words and the sound of the voice, combines both signals, decides the tone of its reply, picks the right words, and tells the TTS to speak with the right speed, pitch, and warmth.</li>
+<li><strong>Spoken replies:</strong> The caller hears the reply instead of reading it, so markdown, bullet points, links, and long paragraphs do not work. We have a detailed blog on <a href="https://outcomeschool.com/blog/voice-agent-system-prompt" target="_blank" rel="noopener">How do you write a system prompt for a voice agent, not a chat bot?</a> that explains how the system prompt asks for short, plain replies, numbers written the way we speak them, one question at a time, care for mishearing, and a short line while a tool runs.</li>
+<li><strong>Tool calls on a call:</strong> The agent often has to look up an order or book a slot while the caller is on the line. We have a detailed blog on <a href="https://outcomeschool.com/blog/function-calling-in-voice-agents" target="_blank" rel="noopener">How does function calling work in a voice AI agent?</a> that explains how the LLM picks a function and its inputs from what the caller said, how our code runs it and sends the result back, and what changes when the input is a voice, like misheard values, confirmation before risky actions, and silence while the function runs.</li>
+<li><strong>Structured inputs:</strong> Dates, phone numbers, order IDs, and addresses must come out exactly right, but the caller speaks them freely over a noisy line. We have a detailed blog on <a href="https://outcomeschool.com/blog/structured-inputs-in-voice-agents" target="_blank" rel="noopener">How does a voice agent handle structured inputs like dates, numbers, and addresses?</a> that explains how the spoken words are turned into written values, how the LLM fills each field, how our code checks the value, how the agent confirms it with the caller and speaks it back clearly, and the tricks for dates, long numbers, spellings, and addresses.</li>
+<li><strong>How the agent speaks:</strong> Plain text makes the TTS engine guess how to read dates, numbers, IDs, and names, and where to pause. We have a detailed blog on <a href="https://outcomeschool.com/blog/speech-synthesis-markup-language-ssml" target="_blank" rel="noopener">How does SSML control how a voice agent speaks?</a> that explains how SSML tags control pauses, speed, stress, and pronunciation, whether our code or the LLM writes the tags, and how to keep tags whole while the reply streams.</li>
+<li><strong>Names and brands:</strong> A TTS model guesses how to say a rare name or a new brand from its spelling, and the guess is often wrong. We have a detailed blog on <a href="https://outcomeschool.com/blog/pronunciation-dictionaries-for-tts" target="_blank" rel="noopener">How do pronunciation dictionaries fix how TTS says names and brands?</a> that explains how alias and phoneme rules give the TTS the exact way to say each word, how the dictionary is applied right before the TTS step, and where it works well and where it fails.</li>
+<li><strong>Domain words:</strong> An STT model often mishears rare words like product names, medicine names, and people's names, because they rarely appear in the speech it learned from. We have a detailed blog on <a href="https://outcomeschool.com/blog/keyword-boosting-in-asr" target="_blank" rel="noopener">How does keyword boosting help ASR recognize domain words?</a> that explains how a small list of keywords gives these words a bonus score during decoding, how the bonus is added token by token, how to pick the right boost strength, and where it works well and where it fails.</li>
+<li><strong>Misheard information:</strong> The STT model can hear "fifty" instead of "fifteen" or "N" instead of "M", and the LLM cannot know that the text is wrong. We have a detailed blog on <a href="https://outcomeschool.com/blog/confirm-and-correct-in-voice-agents" target="_blank" rel="noopener">How does a voice agent confirm and correct misheard information?</a> that explains how the agent uses a confidence score to decide when to confirm, when to use explicit or implicit confirmation, how it reads numbers and spellings back clearly, and how it fixes only the wrong part when the caller says "no".</li>
+<li><strong>Long calls:</strong> A call can go on for 30 minutes, and sending the full history to the LLM on every turn makes each reply slower and costlier, and important facts get buried. We have a detailed blog on <a href="https://outcomeschool.com/blog/conversation-state-in-voice-agents" target="_blank" rel="noopener">How does a voice agent manage conversation state across a long call?</a> that explains how the agent keeps the recent turns word by word, summarizes the older turns in the background, keeps exact facts in a structured state, tracks the stage of the call, and saves the state so a dropped call can continue.</li>
+<li><strong>Many specialized agents on one call:</strong> One big agent with long instructions and many tools gets confused and slow, so a big voice system splits the work across specialized agents, like a Greeter, an Orders agent, and a Billing agent. We have a detailed blog on <a href="https://outcomeschool.com/blog/multi-agent-handoffs-in-voice-ai" target="_blank" rel="noopener">How do multi-agent handoffs work in a voice AI system?</a> that explains how a handoff is described to the LLM as a tool, how our code swaps the active agent on the same call, how the context travels with the call, how to keep the switch smooth for the caller, and how to stop handoff loops.</li>
+<li><strong>Ending the call:</strong> A phone call must be ended on purpose. If the agent hangs up too early, the caller has to call again, and if it never hangs up, it keeps paying to talk to nobody. We have a detailed blog on <a href="https://outcomeschool.com/blog/call-ending-in-voice-agents" target="_blank" rel="noopener">How does a voice agent decide when to end the call?</a> that explains how the agent reacts when the caller hangs up, how the LLM recommends an <code>end_call</code> tool once the conversation is complete, how the agent waits for its goodbye to finish playing before closing the line, how silence and time limits end a call, and how our code stops the agent from hanging up too early.</li>
+<li><strong>Evaluation:</strong> A voice agent can fail even when every sentence the LLM writes is perfect, because the STT can mishear a word, the TTS can say a name wrongly, or the reply can arrive too late. We have a detailed blog on <a href="https://outcomeschool.com/blog/voice-agent-evaluation" target="_blank" rel="noopener">How do you evaluate a voice AI agent?</a> that explains the five checks we run on every call (hearing, doing, speaking, speed, and turn-taking), how we test with simulated callers before launch, and how we keep evaluating real calls after launch.</li>
+<li><strong>Testing before launch:</strong> Calling the agent by hand after every prompt or model change cannot cover every kind of caller, accent, and noise level. We have a detailed blog on <a href="https://outcomeschool.com/blog/simulated-caller-testing" target="_blank" rel="noopener">How do simulated callers test a voice agent automatically?</a> that explains how an AI caller with a persona and a goal calls our agent, how each test call is graded with rule-based checks and LLM-as-a-judge, how we make the callers sound like real people, and how the same test suite runs after every change to catch regressions.</li>
+<li><strong>Production metrics:</strong> A voice agent can look good on one number and still fail the caller, for example a high containment rate that hides callers who hung up in frustration. We have a detailed blog on <a href="https://outcomeschool.com/blog/voice-agent-metrics" target="_blank" rel="noopener">What metrics matter for a production voice agent?</a> that explains the latency percentiles, word error rate, turn-taking, answer quality, voice quality, business outcome, reliability, and cost metrics we track, and how we collect them from every call.</li>
+<li><strong>Debugging a bad call:</strong> When a user complains, the complaint tells us only the symptom, and many steps (STT, turn detection, LLM, tool, TTS) can give the same symptom. We have a detailed blog on <a href="https://outcomeschool.com/blog/debugging-voice-agent-calls" target="_blank" rel="noopener">How do you debug a bad voice agent call with traces and recordings?</a> that explains how a two-channel recording shows what the user heard, how a trace of spans shows what happened inside the agent at each step, how to line up both on the same timeline, how to find the first step where a correct input became a wrong output, and how to turn the bad call into a test.</li>
+<li><strong>Safety on a live call:</strong> Anyone can call a public phone number, and once the agent speaks a sentence, the caller has already heard it, so a bad reply or a wrong action cannot be taken back. We have a detailed blog on <a href="https://outcomeschool.com/blog/voice-agent-guardrails" target="_blank" rel="noopener">How do guardrails keep a voice agent safe on live calls?</a> that explains how input guardrails catch prompt injection and mask card numbers, how output guardrails check the streamed reply sentence by sentence before TTS, how action guardrails check every tool call and ask for verification and spoken confirmation, and how rule-based checks, small classifiers, and an LLM judge keep all of this fast.</li>
+<li><strong>Scaling to thousands of calls:</strong> A voice call is not a quick web request: it lasts minutes, needs real-time audio, keeps its state in memory, and holds live connections to STT, LLM, and TTS the whole time. We have a detailed blog on <a href="https://outcomeschool.com/blog/scaling-voice-agents" target="_blank" rel="noopener">How do you scale a voice AI agent to thousands of concurrent calls?</a> that explains how many small workers each handle a fixed number of calls, how a dispatcher keeps each call sticky to one worker, how we autoscale on live calls and drain workers without dropping calls, why the STT, LLM, and TTS provider limits and the phone line channels often break first, and how load testing finds the weakest limit before real users arrive.</li>
+<li><strong>Cost per minute:</strong> Every minute of a call pays for the phone line, STT, LLM, TTS, and the servers that connect them, and the LLM part grows as the call gets longer because the whole history is sent again on every turn. We have a detailed blog on <a href="https://outcomeschool.com/blog/voice-agent-cost-per-minute" target="_blank" rel="noopener">What drives the cost per minute of a voice AI agent?</a> that explains how each part is charged, how to add them up for one minute, why a longer call costs more per minute, the hidden drivers like silence, interruptions, and tool calls, how speech-to-speech models are charged, and how to reduce the cost per minute.</li>
+</ul>
+<p>There are two big ways to build a voice agent: the <strong>cascaded pipeline</strong> (STT -&gt; LLM -&gt; TTS) and a single <strong>speech-to-speech</strong> model that takes audio in and gives audio out. Let me tabulate the key differences for your better understanding.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Aspect</th>
+<th>Cascaded Pipeline (STT -&gt; LLM -&gt; TTS)</th>
+<th>Speech-to-Speech Model</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Voice-to-voice latency</td>
+<td>700 ms to 1.2 s (heavily optimized)</td>
+<td>300 ms to 600 ms</td>
+</tr>
+<tr>
+<td>Emotion and tone understanding</td>
+<td>Lost when converting to text</td>
+<td>Preserved</td>
+</tr>
+<tr>
+<td>Control over what is said</td>
+<td>Full, text can be checked first</td>
+<td>Limited</td>
+</tr>
+<tr>
+<td>Guardrails and redaction</td>
+<td>Easy</td>
+<td>Hard</td>
+</tr>
+<tr>
+<td>Tool calling</td>
+<td>Mature and reliable</td>
+<td>Supported, but less mature</td>
+</tr>
+<tr>
+<td>Debugging and evaluation</td>
+<td>Easy, transcript at every stage</td>
+<td>Hard, audio in and audio out</td>
+</tr>
+<tr>
+<td>Cost per minute</td>
+<td>Lower</td>
+<td>Higher</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>Support, banking, healthcare</td>
+<td>Companions, tutors, casual assistants</td>
+</tr>
+</tbody>
+</table></div>
+<p>We use the <strong>cascaded pipeline</strong> when we need control, compliance, tools, and low cost. This is the default for most business use cases. We use <strong>speech-to-speech</strong> when the natural feel of the conversation is the product itself.</p>
+<p>We have a detailed blog on <a href="https://outcomeschool.com/blog/cascaded-vs-speech-to-speech" target="_blank" rel="noopener">Cascaded vs Speech-to-Speech: How to choose the right voice agent architecture?</a> that also explains the half-cascade middle path and how to pick the right one for our use case.</p>
+<p>We have a detailed blog on <a href="https://outcomeschool.com/blog/half-duplex-vs-full-duplex-voice-agents" target="_blank" rel="noopener">How do half-duplex and full-duplex voice agents differ?</a> that explains how a full-duplex model listens and speaks at the same time, and how it compares with a turn-by-turn agent that uses barge-in.</p>
+<p>We have a complete end-to-end design, with estimation, architecture, turn detection, telephony, scaling, and edge cases, in our detailed blog on <a href="https://outcomeschool.com/blog/design-a-real-time-voice-ai-agent" target="_blank" rel="noopener">how to Design a Real-Time Voice AI Agent</a>.</p>
+<p>Voice AI is showing up in more and more products in 2026, from phone bots to live meeting assistants, so the design patterns above are worth knowing.</p>
+<h3 id="edge-ai-and-on-device-inference">Edge AI and On-Device Inference</h3>
+<p>Now, let's flip the picture. So far we have assumed the model runs in the cloud. But more and more apps run small models directly on the device - a phone, a laptop, a watch, a car. This is <strong>Edge AI</strong>.</p>
+<p>Examples: Apple Intelligence runs a small foundation model on-device for many features. Gemini Nano runs on Pixel phones. Llama 3.2 1B and 3B were specifically designed for edge.</p>
+<p>Why run on the device:</p>
+<ul>
+<li><strong>Privacy:</strong> The data never leaves the device.</li>
+<li><strong>Latency:</strong> No round trip to a server.</li>
+<li><strong>Cost:</strong> No GPU bill.</li>
+<li><strong>Offline:</strong> Works without internet.</li>
+</ul>
+<p>The catch:</p>
+<ul>
+<li>Edge devices have very little memory and compute. We use <a href="https://outcomeschool.com/blog/small-language-models-slms" target="_blank" rel="noopener">Small Language Models (SLMs)</a> of 1B to 8B parameters, heavily <a href="https://outcomeschool.com/blog/how-does-model-quantization-work" target="_blank" rel="noopener">quantized</a> to 4-bit or even 2-bit, and often trained with <a href="https://outcomeschool.com/blog/how-does-knowledge-distillation-work" target="_blank" rel="noopener">Knowledge Distillation</a> from a bigger model.</li>
+<li>Battery life is a real constraint.</li>
+<li>Updates have to be pushed through app updates instead of model rollouts on a server.</li>
+</ul>
+<p>A common pattern is <strong>hybrid AI</strong>: the small on-device model handles easy and private requests, and falls back to a cloud model for hard or non-private requests. This is exactly how Apple Intelligence is designed.</p>
+<div class="hl"><pre><span></span><code>        [ User's question ]
+                |
+                v
+     [ Small model on the device ]
+                |
+        Can I handle this?
+                |
+        +-------+-------+
+        |               |
+       Yes              No
+        |               |
+        v               v
+   [ Answer on     [ Send to the big
+     the device ]    cloud model ]
+</code></pre></div>
+
+<p>Here, we can see that most questions get answered right on the device, quickly and privately. Only the difficult ones travel to the cloud. A voice assistant works exactly like this: "set a timer for ten minutes" never touches the internet, but "write me a poem about the monsoon" goes to the cloud. And when the network is gone, the device can still handle the simple things instead of failing completely. We have a detailed blog on <a href="https://outcomeschool.com/blog/cloud-vs-on-device-model-deployment" target="_blank" rel="noopener">Cloud vs On-device Model Deployment</a> that compares both in depth.</p>
+<p>The device can also help train the model without giving away its data. With federated learning, each device trains the shared model on its own data and sends back only the learned update, never the raw data. We have a detailed blog on <a href="https://outcomeschool.com/blog/federated-learning" target="_blank" rel="noopener">How does Federated Learning train without raw data?</a> that explains this step by step.</p>
+<p>When designing an AI system, ask: which parts of the workload can run on the device?</p><div class="endrow"><a class="gh" href="https://github.com/amitshekhariitbhu/ai-system-design#multimodal-systems" target="_blank" rel="noopener">View on GitHub</a></div><nav class="pager"><a class="prev" href="/multi-agent-systems"><small>Previous</small>Multi-Agent Systems</a><a class="next" href="/guardrails-and-safety"><small>Next</small>Guardrails and Safety</a></nav></article>
+    <nav class="otp" aria-label="On this page"><p>On this page</p><ul><li><a href="#storage">Storage</a></li><li><a href="#pre-processing-pipeline">Pre-processing Pipeline</a></li><li><a href="#token-cost">Token Cost</a></li><li><a href="#output-modalities">Output Modalities</a></li><li><a href="#latency">Latency</a></li><li><a href="#voice-and-realtime-apis">Voice and Realtime APIs</a></li><li><a href="#edge-ai-and-on-device-inference">Edge AI and On-Device Inference</a></li></ul></nav>
+  </main>
+</div>
+<footer class="foot">
+  <div>
+    <p><b>AI System Design</b> is written and maintained by Amit Shekhar, founder of <a href="https://outcomeschool.com" target="_blank" rel="noopener">Outcome School</a>. This site is an unofficial web edition of the <a href="https://github.com/amitshekhariitbhu/ai-system-design" target="_blank" rel="noopener">open-source guide on GitHub</a>, published under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener">Apache License 2.0</a>. Copyright © 2026 Outcome School.</p>
+    <p>More: <a href="https://outcomeschool.com/blog" target="_blank" rel="noopener">Outcome School blog</a> · <a href="https://github.com/amitshekhariitbhu/ai-engineering-interview-questions" target="_blank" rel="noopener">AI Engineering Interview Questions</a> · <a href="https://github.com/amitshekhariitbhu/ai-engineering-course" target="_blank" rel="noopener">AI Engineering Course</a></p>
+  </div>
+</footer>
+<div class="search" hidden role="dialog" aria-modal="true" aria-label="Search">
+  <div class="sbox">
+    <input id="q" type="search" placeholder="Search chapters and topics, e.g. KV cache" autocomplete="off">
+    <ul id="results" role="listbox"></ul>
+    <p class="shint"><kbd>↑</kbd><kbd>↓</kbd> to move · <kbd>Enter</kbd> to open · <kbd>Esc</kbd> to close</p>
+  </div>
+</div>
+<div class="scrim" hidden></div>
+<script src="/assets/search.js" defer></script>
+<script src="/assets/app.js" defer></script>
+
+</body>
+</html>
