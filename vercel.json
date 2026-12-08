@@ -8,7 +8,7 @@
   "rewrites": [
     {
       "source": "/pdf/:id",
-      "destination": "https://arxiv.org/pdf/:id"
+      "destination": "/api/pdf?id=:id"
     }
   ]
 }

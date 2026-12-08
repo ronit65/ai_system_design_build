@@ -19,17 +19,18 @@ let authKnown = false;  // has firebase reported the auth state yet
 let lastUid = load(UID_KEY);
 let state = clean((lastUid && load(`${GUEST_KEY}:${lastUid}`)) || load(GUEST_KEY));
 
-const localKey = () => (user ? `${GUEST_KEY}:${user.uid}` : GUEST_KEY);
-let timer = null;
-function persist() {
-  save(localKey(), state);
-  if (!user || !fb) return;
-  clearTimeout(timer);
-  timer = setTimeout(() => {
-    fb.setDoc(fb.ref(user.uid), { done: state.done, last: state.last, updatedAt: fb.now() })
-      .catch((e) => { console.warn("Progress sync failed", e); toast("Could not save progress to your account. It is kept in this browser."); });
-  }, 500);
-}
+// Before Firebase reports who is signed in, keep using the last signed-in user's slot,
+// so their progress never leaks into the guest slot.
+const localKey = () => (user ? `${GUEST_KEY}:${user.uid}` : !authKnown && lastUid ? `${GUEST_KEY}:${lastUid}` : GUEST_KEY);
+// Firestore usage is kept low on purpose:
+//  - the account document is read at most once per SYNC_TTL per browser (not on every page),
+//  - "where you left off" is kept in this browser only,
+//  - writes happen only when a chapter or paper is marked or unmarked, and touch just that one entry,
+//    so two devices never overwrite each other's progress.
+const SYNC_TTL = 30 * 60 * 1000;
+const stampKey = (uid) => `asd-synced:${uid}`;
+const saveLocal = () => save(localKey(), state);
+const syncFailed = (e) => { console.warn("Progress sync failed", e); toast("Could not save progress to your account. It is kept in this browser."); };
 
 function toast(msg) {
   let t = $(".toast");
@@ -136,9 +137,11 @@ function render() { renderSidebar(); renderChapter(); renderHome(); renderAccoun
 
 // ---------- actions ----------
 $(".mark-done")?.addEventListener("click", () => {
-  if (state.done[here]) delete state.done[here];
-  else state.done[here] = Date.now();
-  persist(); render();
+  const nowDone = !state.done[here];
+  if (nowDone) state.done[here] = Date.now();
+  else delete state.done[here];
+  saveLocal(); render();
+  if (user && fb) (nowDone ? fb.mark(user.uid, here, state.done[here]) : fb.unmark(user.uid, here)).catch(syncFailed);
   if (state.done[here] && !user && fb && CH.filter((c) => state.done[c.s]).length === 1) toast("Saved in this browser. Sign in with Google to keep it on every device.");
 });
 $("#prog-signin")?.addEventListener("click", signIn);
@@ -154,7 +157,7 @@ async function signIn() {
   }
 }
 
-if (SLUGS.has(here) && state.last !== here) { state.last = here; save(localKey(), state); }
+if (SLUGS.has(here) && state.last !== here) { state.last = here; saveLocal(); }
 render();
 
 // ---------- firebase ----------
@@ -170,37 +173,44 @@ if (cfg && cfg.apiKey) {
     const db = F.getFirestore(app);
     const provider = new A.GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
+    const ref = (uid) => F.doc(db, "users", uid);
     fb = {
-      ref: (uid) => F.doc(db, "users", uid),
-      setDoc: F.setDoc, now: F.serverTimestamp,
+      read: (uid) => F.getDoc(ref(uid)),
+      // one entry at a time; merge:true deep-merges the done map instead of replacing it
+      mark: (uid, slug, ts) => F.setDoc(ref(uid), { done: { [slug]: ts }, updatedAt: F.serverTimestamp() }, { merge: true }),
+      unmark: (uid, slug) => F.setDoc(ref(uid), { done: { [slug]: F.deleteField() }, updatedAt: F.serverTimestamp() }, { merge: true }),
+      mergeMany: (uid, done) => F.setDoc(ref(uid), { done, updatedAt: F.serverTimestamp() }, { merge: true }),
       signIn: () => A.signInWithPopup(auth, provider),
       signOut: () => A.signOut(auth),
     };
     A.onAuthStateChanged(auth, async (u) => {
       authKnown = true;
       if (!u) {
-        if (user) toast("Signed out.");
+        if (user) { toast("Signed out."); drop(stampKey(user.uid)); }
         user = null; drop(UID_KEY);
         state = clean(load(GUEST_KEY));
-        if (SLUGS.has(here)) state.last = here;
+        if (SLUGS.has(here)) { state.last = here; saveLocal(); }
         render(); return;
       }
       const wasGuest = !user;
       user = u; save(UID_KEY, u.uid);
-      render();
+      const cached = clean(load(`${GUEST_KEY}:${u.uid}`));
+      const guest = clean(load(GUEST_KEY));
+      const guestDone = Object.keys(guest.done);
+      state = { done: cached.done, last: SLUGS.has(here) ? here : cached.last || guest.last };
+      saveLocal(); render();
+      const fresh = Date.now() - (load(stampKey(u.uid)) || 0) < SYNC_TTL;
+      if (fresh && !guestDone.length) return;   // recent copy is good enough: no read, no write
       try {
-        const snap = await F.getDoc(fb.ref(u.uid));
+        const snap = await fb.read(u.uid);
         const remote = clean(snap.exists() ? snap.data() : null);
-        const guest = clean(load(GUEST_KEY));
-        const merged = {
-          done: { ...guest.done, ...remote.done },
-          last: SLUGS.has(here) ? here : remote.last || guest.last,
-        };
-        const changed = !snap.exists() || Object.keys(merged.done).length !== Object.keys(remote.done).length || merged.last !== remote.last;
-        state = merged;
+        const toAdd = Object.fromEntries(guestDone.filter((k) => !remote.done[k]).map((k) => [k, guest.done[k]]));
+        state = { done: { ...remote.done, ...toAdd }, last: state.last || remote.last };
+        if (Object.keys(toAdd).length) await fb.mergeMany(u.uid, toAdd);
         drop(GUEST_KEY);
-        if (changed) persist(); else save(localKey(), state);
-        if (wasGuest && Object.keys(guest.done).length && !snap.exists()) toast("Your progress from this browser is now saved to your account.");
+        save(stampKey(u.uid), Date.now());
+        saveLocal();
+        if (wasGuest && Object.keys(toAdd).length) toast("Your progress from this browser is now saved to your account.");
       } catch (e) {
         console.warn("Could not load progress", e);
         toast("Could not load your saved progress. Showing progress from this browser.");
