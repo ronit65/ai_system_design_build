@@ -58,7 +58,7 @@ function renderChapter() {
   const d = !!state.done[here];
   btn.classList.toggle("is-done", d);
   btn.setAttribute("aria-pressed", d);
-  btn.textContent = d ? "Completed. Mark as not done" : "Mark chapter as complete";
+  btn.textContent = d ? btn.dataset.done || "Completed. Mark as not done" : btn.dataset.todo || "Mark chapter as complete";
   const chip = $(".donechip");
   if (chip) chip.hidden = !d;
 }
@@ -69,7 +69,7 @@ function renderHome() {
   const total = CH.length, n = CH.filter((c) => state.done[c.s]).length;
   const pct = total ? Math.round((n / total) * 100) : 0;
   $("#prog-pct").textContent = `${pct}%`;
-  $("#prog-count").textContent = `${n} of ${total} chapters`;
+  $("#prog-count").textContent = `${n} of ${total} chapters and papers`;
   $("#prog-bar").style.width = `${pct}%`;
   $(".bar", box).setAttribute("aria-valuenow", pct);
 
@@ -128,7 +128,11 @@ function renderAccount() {
   box.append(av, menu);
 }
 
-function render() { renderSidebar(); renderChapter(); renderHome(); renderAccount(); }
+function renderPaperMarks() {
+  document.querySelectorAll(".timeline a[data-slug], .paper-card a[data-slug]").forEach((a) => a.classList.toggle("done", !!state.done[a.dataset.slug]));
+}
+
+function render() { renderSidebar(); renderChapter(); renderHome(); renderAccount(); renderPaperMarks(); }
 
 // ---------- actions ----------
 $(".mark-done")?.addEventListener("click", () => {

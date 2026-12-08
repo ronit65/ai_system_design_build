@@ -12,7 +12,7 @@
       <div><dt>Chapters</dt><dd>{{chapters}}</dd></div>
       <div><dt>Topics</dt><dd>{{sections}}</dd></div>
       <div><dt>Case studies</dt><dd>3</dd></div>
-      <div><dt>Interview steps</dt><dd>8</dd></div>
+      <div><dt>Research papers</dt><dd>{{papers}}</dd></div>
     </dl>
   </div>
 </section>
@@ -24,7 +24,7 @@
         <h2>Your progress</h2>
         <p class="sub" id="prog-note">Mark chapters complete as you finish them. Your progress is saved in this browser.</p>
       </div>
-      <div class="prog-big"><b id="prog-pct">0%</b><span id="prog-count">0 of {{chapters}} chapters</span></div>
+      <div class="prog-big"><b id="prog-pct">0%</b><span id="prog-count">0 of {{total}} chapters and papers</span></div>
     </div>
     <div class="bar" role="progressbar" aria-label="Chapters completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="prog-bar"></i></div>
     <div class="cta">
@@ -40,6 +40,19 @@
     <h2>The learning path, from GPU to interview</h2>
     <p class="sub">Each stop builds on the one before it. Follow the line in order, or jump to the stop you need.</p>
     <ol class="route">{{route}}</ol>
+  </div>
+</section>
+
+<section class="band papers-band" id="papers">
+  <div class="wrap">
+    <div class="pb-head">
+      <div>
+        <h2>The research behind it</h2>
+        <p class="sub">Twelve papers that shaped modern LLM systems, each summarised with what it changes for system design.</p>
+      </div>
+      <a class="btn" href="/papers">Browse all papers</a>
+    </div>
+    {{timeline}}
   </div>
 </section>
 

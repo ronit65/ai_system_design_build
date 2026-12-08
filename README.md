@@ -12,6 +12,16 @@ by Amit Shekhar ([Outcome School](https://outcomeschool.com)).
 - Works on phones (slide-out chapter menu, scrollable tables and code)
 - Plain static HTML, CSS and JS: no framework, no runtime build
 
+## Research papers
+
+`papers/papers.md` holds summaries of 12 foundational papers (Transformer, BERT, GPT-3, scaling laws,
+Chinchilla, InstructGPT, chain-of-thought, RAG, LoRA, LLaMA, FlashAttention, DPO). Each `##` section is
+one paper, with its metadata (short name, year, venue, authors, arXiv id, one-line idea) in an HTML
+comment under the heading. The build turns them into `/papers` (timeline and cards) and one page per
+paper, sorted by arXiv date. Links like `[KV Cache](#kv-cache)` point to the matching guide section.
+
+To add a paper, copy an existing section, fill in the metadata and text, and rebuild.
+
 ## Progress tracker and Google sign-in
 
 Every chapter has a **Mark chapter as complete** button. The home page shows overall and per-part
@@ -30,6 +40,7 @@ protected by the rules in `firestore.rules`, which let each user read and write 
 | Path | What it is |
 | --- | --- |
 | `guide/README.md` | The guide's Markdown source, copied from the upstream repo |
+| `papers/papers.md` | Research paper summaries (source for `/papers`) |
 | `build/build.py` | Generator: splits the guide into chapters and renders the site |
 | `build/page.html`, `build/home.html` | Page templates |
 | `build/style.css`, `build/app.js` | Site styles and behaviour (theme, search, menu) |

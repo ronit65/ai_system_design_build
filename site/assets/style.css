@@ -209,6 +209,65 @@ pre.mermaid{background:var(--bg)!important;text-align:center;font-family:Inter,s
 @media(max-width:1000px){.doc .prog-parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.doc .prog-parts{grid-template-columns:minmax(0,1fr)}.prog-big{text-align:left}.signin span{display:none}.signin{padding:0 10px!important}}
 
+
+/* research papers */
+.topnav{display:flex;gap:4px;margin-left:24px}
+.topnav a{color:var(--mute);text-decoration:none;font:600 14.5px Inter,sans-serif;padding:8px 12px;border-radius:8px}
+.topnav a:hover{color:var(--ink);background:var(--soft)}
+.kicker{margin:0 0 6px;font:700 15px "Space Grotesk",sans-serif;color:var(--link)}
+.lede-paper{font-size:19px;line-height:1.55;font-weight:500;margin:0 0 24px;max-width:62ch}
+.facts{margin:0 0 20px;border-top:1px solid var(--line)}
+.facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
+.facts dt{color:var(--mute);font-weight:500}
+.facts dd{margin:0}
+.paper-links{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.pl{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);color:var(--ink);text-decoration:none;font:600 15px Inter,sans-serif}
+.pl.primary{background:var(--ink);color:var(--bg)}
+.pl:hover{transform:translateY(-1px)}
+.tl-h{font-size:24px;margin:40px 0 16px}
+.timeline{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));border-top:6px solid var(--ink);margin:8px 0 8px}
+.tl-col{position:relative;padding:22px 10px 0 0}
+.tl-col::before{content:"";position:absolute;top:-13px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:5px solid var(--ink);box-sizing:border-box}
+.tl-col.empty::before{width:12px;height:12px;top:-9px;left:4px;border-width:3px}
+.tl-col h4{margin:0 0 10px;font:700 20px "Space Grotesk",sans-serif}
+.tl-col.empty h4{color:var(--mute)}
+.doc .tl-col ul,.tl-col ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.doc .tl-col li{margin:0;max-width:none}
+.tl-col a{display:block;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:9px 12px;text-decoration:none;color:var(--ink);line-height:1.3}
+.tl-col a:hover{border-color:var(--ink)}
+.tl-col a b{display:block;font:700 15.5px "Space Grotesk",sans-serif}
+.tl-col a span{font-size:12.5px;color:var(--mute)}
+.tl-col a.done,.paper-card a.done{background:var(--field);border-color:var(--field);color:var(--fieldink)}
+.tl-col a.done span,.paper-card a.done span{color:var(--fieldink)}
+.paper-card a.done .pc-top span::after,.tl-col a.done b::after{content:" ✓"}
+.doc .paper-grid{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.doc .paper-grid li{margin:0;max-width:none}
+.paper-card a{display:flex;flex-direction:column;gap:8px;height:100%;border:1px solid var(--line);border-radius:14px;padding:18px 20px;text-decoration:none;color:var(--ink)}
+.paper-card a:hover{border-color:var(--ink)}
+.pc-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.pc-top b{font:700 22px/1.1 "Space Grotesk",sans-serif;letter-spacing:-.01em}
+.pc-top span{font-size:13px;color:var(--mute);white-space:nowrap}
+.pc-title{font-weight:600;font-size:15px;line-height:1.4}
+.pc-idea{font-size:15px;line-height:1.5;color:var(--mute)}
+.pc-meta{font-size:13px;color:var(--mute);margin-top:auto}
+.papers-index .main{grid-template-columns:minmax(0,1fr)}
+.papers-index .doc{max-width:1100px}
+.papers-band{border-top:1px solid var(--line)}
+.pb-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 40px;margin-bottom:36px}
+.pb-head .sub{margin:0}
+.papers-band .btn{color:var(--ink)}
+@media(max-width:1000px){.topnav{display:none}}
+@media(max-width:900px){
+  .timeline{grid-template-columns:minmax(0,1fr);border-top:0;border-left:6px solid var(--ink);margin-left:8px}
+  .tl-col{padding:0 0 22px 26px}
+  .tl-col::before{top:2px;left:-13px}
+  .tl-col.empty::before{top:6px;left:-9px}
+  .tl-col.empty{padding-bottom:10px}
+  .tl-col ul{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+  .doc .paper-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:560px){.facts div{grid-template-columns:minmax(0,1fr);gap:2px}.lede-paper{font-size:17.5px}}
+
 /* narrow */
 @media(max-width:1000px){
   .menu{display:grid!important}
