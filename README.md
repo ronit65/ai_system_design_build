@@ -20,6 +20,10 @@ one paper, with its metadata (short name, year, venue, authors, arXiv id, one-li
 comment under the heading. The build turns them into `/papers` (timeline and cards) and one page per
 paper, sorted by arXiv date. Links like `[KV Cache](#kv-cache)` point to the matching guide section.
 
+Each paper page has a built-in reader (**Read the paper here**). It renders the PDF with PDF.js,
+streaming it from arXiv through the `/pdf/:id` rewrite in `vercel.json`, so no PDFs are stored in
+this repo. The reader also opens from a link ending in `#read`, e.g. `/paper-lora#read`.
+
 To add a paper, copy an existing section, fill in the metadata and text, and rebuild.
 
 ## Progress tracker and Google sign-in
@@ -45,6 +49,7 @@ protected by the rules in `firestore.rules`, which let each user read and write 
 | `build/page.html`, `build/home.html` | Page templates |
 | `build/style.css`, `build/app.js` | Site styles and behaviour (theme, search, menu) |
 | `site/` | The generated website (committed, served as-is by Vercel) |
+| `build/pdfviewer.js` | In-page PDF reader for paper pages |
 | `build/progress.js` | Progress tracker, Google sign-in and Firestore sync |
 | `firestore.rules` | Firestore security rules for the progress data |
 | `vercel.json` | Tells Vercel to serve `site/` with clean URLs |

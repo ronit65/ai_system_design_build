@@ -218,10 +218,23 @@ for i, pp in enumerate(papers):
                f'<p class="kicker">{html.escape(pp["short"])} · {pp["year"]}</p><h1>{html.escape(pp["title"])}</h1>'
                f'<p class="lede-paper">{html.escape(pp["idea"])}</p>'
                f'<dl class="facts">{facts}</dl>'
-               f'<p class="paper-links"><a class="pl primary" href="https://arxiv.org/abs/{ax}" target="_blank" rel="noopener">Read on arXiv</a>'
+               f'<p class="paper-links"><a class="pl primary" href="#read" data-open-reader>Read the paper here</a>'
+               f'<a class="pl" href="https://arxiv.org/abs/{ax}" target="_blank" rel="noopener">arXiv page</a>'
                f'<a class="pl" href="https://arxiv.org/pdf/{ax}" target="_blank" rel="noopener">Download PDF</a></p>'
                f'{body}<div class="endrow"><button class="mark-done" type="button" data-todo="Mark paper as read" data-done="Read. Mark as unread">Mark paper as read</button>'
-               f'<a class="gh" href="/papers">All papers</a></div>{pager}')
+               f'<a class="pl" href="#read" data-open-reader>Read the full paper</a><a class="gh" href="/papers">All papers</a></div>{pager}'
+               f'<div class="reader" hidden data-arxiv="{ax}" role="dialog" aria-modal="true" aria-label="Reading {html.escape(pp["short"])}">'
+               f'<div class="rd-bar"><button class="rd-close" type="button" aria-label="Close the reader">Close</button>'
+               f'<b class="rd-title">{html.escape(pp["short"])}<span>PDF from arXiv</span></b>'
+               f'<div class="rd-nav"><button class="rd-prev" type="button" aria-label="Previous page">&#8249;</button>'
+               f'<input id="rd-page" type="number" min="1" value="1" inputmode="numeric" aria-label="Page number"><span class="rd-count"></span>'
+               f'<button class="rd-next" type="button" aria-label="Next page">&#8250;</button></div>'
+               f'<div class="rd-zoomctl"><button class="rd-out" type="button" aria-label="Zoom out">&minus;</button>'
+               f'<button class="rd-fit rd-zoom" type="button" title="Fit to width">100%</button>'
+               f'<button class="rd-in" type="button" aria-label="Zoom in">+</button></div>'
+               f'<a class="rd-ext" href="https://arxiv.org/pdf/{ax}" target="_blank" rel="noopener">Open on arXiv</a></div>'
+               f'<div class="rd-status" hidden></div><div class="rd-pages" tabindex="0"></div></div>'
+               f'<script src="/assets/pdfviewer.js" defer></script>')
     (OUT / f'{pp["slug"]}.html').write_text(page(f'{pp["short"]}: {pp["title"]} · AI System Design', pp["idea"], article, pp["slug"], toc), encoding="utf-8")
     search.append({"t": f'{pp["short"]}: {pp["title"]}', "u": f'/{pp["slug"]}', "p": f'{PAPERS_PART} · {pp["year"]}',
                    "x": (pp["idea"] + " " + pp["authors"] + " " + plain("\n".join(pp["lines"]))[:500]).lower()})
@@ -261,7 +274,7 @@ home = (home.replace("{{route}}", route).replace("{{parts}}", parts).replace("{{
 
 # assets
 (OUT / "assets").mkdir()
-for f in ["style.css", "app.js", "progress.js"]:
+for f in ["style.css", "app.js", "progress.js", "pdfviewer.js"]:
     shutil.copy(TPL / f, OUT / "assets" / f)
 from pygments.formatters import HtmlFormatter
 (OUT / "assets" / "hl.css").write_text(
@@ -275,7 +288,8 @@ cfg = json.loads(cfg_file.read_text()) if cfg_file.exists() else None
 (OUT / "assets" / "firebase-config.js").write_text("window.FIREBASE_CONFIG=" + json.dumps(cfg) + ";\n", encoding="utf-8")
 print("firebase:", "configured" if cfg else "not configured (local-only progress)")
 (OUT / "favicon.svg").write_text((TPL / "favicon.svg").read_text())
-(OUT / "vercel.json").write_text(json.dumps({"cleanUrls": True, "trailingSlash": False}, indent=2))
+REWRITES = [{"source": "/pdf/:id", "destination": "https://arxiv.org/pdf/:id"}]
+(OUT / "vercel.json").write_text(json.dumps({"cleanUrls": True, "trailingSlash": False, "rewrites": REWRITES}, indent=2))
 urls = ["/"] + [f"/{s}" for s in order]
 (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\n")
 print(f"built {len(order)} chapters, {len(papers)} papers, {n_sections} sections, {len(search)} search entries -> {OUT}")
